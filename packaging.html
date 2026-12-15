@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packaging · SUIKA</title>
+<meta name="description" content="SUIKA is a free Windows app that draws your disk as a heatmap: big files red, small ones green. Find what you no longer need and move it to the Recycle Bin. Native Rust, nothing leaves your PC.">
+<meta name="theme-color" content="#14161a">
+<meta property="og:title" content="SUIKA: find what eats your disk, then end it for good">
+<meta property="og:description" content="Free Windows disk treemap in native Rust. Big files red, small ones green. Nothing leaves your PC.">
+<meta property="og:image" content="img/map-dark.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")</script>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="brand" href="index.html"><img src="favicon.svg" alt="">SUIKA</a>
+  <div class="links">
+    <a href="index.html#what" data-t="nav_what">What it does</a>
+    <a href="index.html#safety" data-t="nav_safety">Safety</a>
+    <a href="index.html#download" data-t="nav_dl">Download</a>
+    <a href="overview.html" data-t="nav_docs">Docs</a>
+    <a href="https://gitlab.com/kochan4php/suika">GitLab</a>
+  </div>
+  <div class="tools">
+    <button id="lang" aria-label="Language">ID</button>
+    <button id="theme" aria-label="Theme">◐</button>
+  </div>
+</nav></div></header>
+<main><div class="wrap wide"><a class="back" href="index.html" data-t="back">← Back to the home page</a><nav class="tabs" aria-label="Documentation"><a class="tab" href="overview.html" data-t="tab_overview">Overview</a><a class="tab" href="changelog.html" data-t="tab_changelog">Changelog</a><a class="tab" href="releases.html" data-t="tab_releases">Releases</a><a class="tab" href="development.html" data-t="tab_development">Development</a><a class="tab on" href="packaging.html" data-t="tab_packaging">Packaging</a><a class="tab" href="license.html" data-t="tab_license">Licence</a></nav><h1 class="doc">Packaging</h1><div class="md"><h1 id="packaging">Packaging</h1>
+<p>Manifests that let people install suika with winget. <code>installer\release.ps1</code> rewrites them for each release (version, download URLs and SHA256s, and an arm64 entry beside the x64 one when the release has arm64 files), so commit them after a release and then submit them as below. Nothing here is submitted automatically.</p>
+<h2 id="signing">Signing</h2>
+<p><code>installer\build.ps1</code> signs <code>suika.exe</code> (before it goes into the installer and the zip) and the <code>setup.exe</code> with <code>signtool</code> from the Windows SDK when one of these is set, and builds them unsigned with a one-line note when neither is:</p>
+<ul>
+<li><code>SUIKA_SIGN_PFX</code>, the path of a <code>.pfx</code> file, and <code>SUIKA_SIGN_PASSWORD</code>, its password (never printed);</li>
+<li><code>SUIKA_SIGN_THUMBPRINT</code>, the SHA-1 thumbprint of a code signing certificate in your own certificate store (<code>Cert:\CurrentUser\My</code>), such as one on a hardware token.</li>
+</ul>
+<p>Each signature is timestamped by the RFC 3161 server in <code>SUIKA_SIGN_TIMESTAMP</code>, by default <code>http://timestamp.digicert.com</code>, so it stays valid after the certificate expires. Check a file with <code>signtool verify /pa /v &lt;file&gt;</code>. In CI, a file variable <code>SUIKA_SIGN_PFX</code> and a masked <code>SUIKA_SIGN_PASSWORD</code> do the same. The uninstaller inside the setup.exe is not signed.</p>
+<p>A self-signed certificate changes nothing for users: SmartScreen and winget want one from a trusted authority. <a href="https://signpath.io/">SignPath.io</a> signs open source projects for free through <a href="https://signpath.org/">SignPath Foundation</a>, from a CI pipeline it can check builds the release from the public source.</p>
+<h2 id="winget">winget</h2>
+<p><code>winget/</code> holds the three manifests (version, installer, default locale) for the installer on the latest release: a per-user NSIS installer, installed silently with <code>/S</code>.</p>
+<ol>
+<li>Check them: <code>winget validate --manifest packaging\winget</code>, and, as administrator once, <code>winget settings --enable LocalManifestFiles</code> then <code>winget install --manifest packaging\winget</code> in a scratch Windows account or sandbox.</li>
+<li>Fork <a href="https://github.com/microsoft/winget-pkgs">microsoft/winget-pkgs</a> and copy the three files to <code>manifests/k/kochan4php/suika/&lt;version&gt;/</code> in it.</li>
+<li>Open a pull request titled <code>New package: kochan4php.suika version &lt;version&gt;</code> (later ones <code>New version: ...</code>) and wait for the validation bot and a moderator. <code>wingetcreate submit packaging\winget</code> does steps 2 and 3 in one go, with a GitHub token.</li>
+</ol></div></div></main>
+<footer>
+<div class="heat" aria-hidden="true"><i style="background:#f63538"></i><i style="background:#bf4045"></i><i style="background:#8b444e"></i><i style="background:#424655"></i><i style="background:#35764e"></i><i style="background:#2e9e50"></i><i style="background:#30cc5a"></i></div>
+<div class="wrap">
+  <div class="foot">
+    <div>
+      <a class="brand" href="index.html"><img src="favicon.svg" alt="">SUIKA</a>
+      <p data-t="f_tag">Find what eats your disk. Then end it for good.</p>
+      <p style="margin-top:10px" data-t="f_free">Free, open source, MIT licence.</p>
+    </div>
+    <div>
+      <h4 data-t="f_prod">Product</h4>
+      <ul>
+        <li><a href="index.html#what" data-t="nav_what">What it does</a></li>
+        <li><a href="index.html#safety" data-t="nav_safety">Safety</a></li>
+        <li><a href="index.html#download" data-t="nav_dl">Download</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-t="f_docs">Docs</h4>
+      <ul>
+        <li><a href="overview.html" data-t="tab_overview">Overview</a></li>
+        <li><a href="changelog.html" data-t="tab_changelog">Changelog</a></li>
+        <li><a href="releases.html" data-t="tab_releases">Releases</a></li>
+        <li><a href="license.html" data-t="tab_license">Licence</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-t="f_proj">Project</h4>
+      <ul>
+        <li><a href="development.html" data-t="tab_development">Development</a></li>
+        <li><a href="packaging.html" data-t="tab_packaging">Packaging</a></li>
+        <li><a href="https://gitlab.com/kochan4php/suika" data-t="f_src">Source code</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-t="f_req">Requirements</h4>
+      <ul>
+        <li><span data-t="f_r1">Windows 10 (1607+) and 11, 64-bit</span></li>
+        <li><span data-t="f_r2">Installs without administrator rights</span></li>
+        <li><span data-t="f_r3">No telemetry</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal"><span data-t="f_copy">© 2026 suika contributors · MIT licence</span><span data-t="f_r">Suika is Japanese for watermelon: green outside, red inside. 西瓜</span></div>
+</div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

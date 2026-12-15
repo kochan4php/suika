@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SUIKA: find what&#x27;s eating your disk, then end it</title>
+<title>SUIKA: find what eats your disk, then end it for good</title>
 <meta name="description" content="SUIKA is a free Windows app that draws your disk as a heatmap: big files red, small ones green. Find what you no longer need and move it to the Recycle Bin. Native Rust, nothing leaves your PC.">
 <meta name="theme-color" content="#14161a">
-<meta property="og:title" content="SUIKA: find what&#x27;s eating your disk, then end it">
+<meta property="og:title" content="SUIKA: find what eats your disk, then end it for good">
 <meta property="og:description" content="Free Windows disk treemap in native Rust. Big files red, small ones green. Nothing leaves your PC.">
-<meta property="og:image" content="img/map.webp">
+<meta property="og:image" content="img/map-dark.webp">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")</script>
 </head>
 <body>
 <header><div class="wrap"><nav>
@@ -19,7 +20,7 @@
     <a href="#what" data-t="nav_what">What it does</a>
     <a href="#safety" data-t="nav_safety">Safety</a>
     <a href="#download" data-t="nav_dl">Download</a>
-    <a href="changelog.html" data-t="nav_log">Changelog</a>
+    <a href="overview.html" data-t="nav_docs">Docs</a>
     <a href="https://gitlab.com/kochan4php/suika">GitLab</a>
   </div>
   <div class="tools">
@@ -29,7 +30,7 @@
 </nav></div></header>
 <main id="top">
 <div class="wrap hero">
-  <h1><span data-t="h1a">Find what's eating your disk.</span><br><em data-t="h1b">Then end it.</em></h1>
+  <h1><span data-t="h1a">Find what eats your disk.</span><br><em data-t="h1b">Then end it for good.</em></h1>
   <p class="lede" data-t="lede">SUIKA draws every file and folder as a box sized by what it takes up: big ones red, small ones green. Spot the weight at a glance, then send it to the Recycle Bin.</p>
   <div class="cta">
     <a class="btn main" id="cta" href="#download"><span data-t="cta">Download for Windows</span> · <span class="ver">v0.7.1</span></a>
@@ -37,7 +38,7 @@
   </div>
   <p class="fine" data-t="fine">Free and open source · Windows 10 and 11 · no administrator rights · nothing leaves your PC</p>
   <div class="shot rv">
-    <div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="img/map.webp" width="1600" height="1000" alt="SUIKA showing a folder as a heatmap of coloured boxes"></div>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i></div><img class="dk" src="img/map-dark.webp" width="2560" height="1600" alt="SUIKA showing a folder as a heatmap of coloured boxes"><img class="lt" src="img/map-light.webp" width="2560" height="1600" alt="SUIKA showing a folder as a heatmap of coloured boxes"></div>
     <div class="legend" aria-label="Colour steps">
       <span style="background:#f63538;color:#1b1d23">≥ 5 GB</span><span style="background:#bf4045">≥ 1 GB</span><span style="background:#8b444e">≥ 250 MB</span><span style="background:#424655">≥ 50 MB</span><span style="background:#35764e">≥ 10 MB</span><span style="background:#2e9e50;color:#08210f">≥ 1 MB</span><span style="background:#30cc5a;color:#08210f">&lt; 1 MB</span>
     </div>
@@ -48,10 +49,10 @@
   <h2 data-t="w_h">Your disk, as one picture.</h2>
   <p class="sub" data-t="w_sub">No lists to dig through. The biggest things on your disk are the biggest boxes on screen, so you see where the space went in a glance.</p>
   <div class="bento">
-    <div class="tile t-a rv"><h3 data-t="b1h">Clean up in a few clicks</h3><p data-t="b1p">Ready-made lists find the largest files, the old and big, empty folders, copies, caches and folders that rebuild themselves. Tick what goes, or Select all.</p><img src="img/cleanup.webp" loading="lazy" width="1600" height="1000" alt="The Largest files list beside the map"></div>
+    <div class="tile t-a rv"><h3 data-t="b1h">Clean up in a few clicks</h3><p data-t="b1p">Ready-made lists find the largest files, the old and big, empty folders, copies, caches and folders that rebuild themselves. Tick what goes, or Select all.</p><img class="dk" src="img/cleanup-dark.webp" loading="lazy" width="2560" height="1600" alt="The Largest files list beside the map"><img class="lt" src="img/cleanup-light.webp" loading="lazy" width="2560" height="1600" alt="The Largest files list beside the map"></div>
     <div class="tile t-b rv"><span class="num">4.7 M</span><h3 style="margin-top:12px" data-t="b2h">items in about 180 MB</h3><p data-t="b2p">A whole machine's drives, kept in a file Windows pages in as needed, so SUIKA stays light on memory.</p></div>
     <div class="tile t-c rv"><span class="num">&lt; 1 s</span><h3 style="margin-top:12px" data-t="b3h">Opens where you left off</h3><p data-t="b3p">The last map of a folder opens at once. As administrator, a drive is read from its file table in seconds and kept up to date from the change journal.</p></div>
-    <div class="tile t-d rv"><h3 data-t="b4h">Colour it your way</h3><p data-t="b4p">By size, share of the folder, kind of file, change since the last scan, or age. Orange and blue colours are there for colour-blind eyes.</p><img src="img/type.webp" loading="lazy" width="1600" height="1000" alt="The map coloured by kind of file"><div class="chips"><span>Size</span><span>Share</span><span>Type</span><span>Change</span><span>Age</span></div></div>
+    <div class="tile t-d rv"><h3 data-t="b4h">Colour it your way</h3><p data-t="b4p">By size, share of the folder, kind of file, change since the last scan, or age. Orange and blue colours are there for colour-blind eyes.</p><img class="dk" src="img/type-dark.webp" loading="lazy" width="2560" height="1600" alt="The map coloured by kind of file"><img class="lt" src="img/type-light.webp" loading="lazy" width="2560" height="1600" alt="The map coloured by kind of file"><div class="chips"><span>Size</span><span>Share</span><span>Type</span><span>Change</span><span>Age</span></div></div>
     <div class="tile t-a rv"><h3 data-t="b5h">Native Rust, no webview</h3><p data-t="b5p">Built with Rust and iced, drawn on the graphics card, in English and Indonesian, dark and light. Five dependencies, and an installer under 5 MB.</p><div class="chips"><span>Rust</span><span>iced</span><span>MIT licence</span><span>EN · ID</span><span>Dark · Light</span></div></div>
     <div class="tile t-b rv"><h3 data-t="b6h">Find, compare, export</h3><p data-t="b6p">Search by name, ending or size, see what grew since the last scan, find duplicates, and save any list as a spreadsheet or the map as a web page.</p></div>
   </div>
@@ -71,7 +72,7 @@
     </ul>
   </div>
   <div class="shotcol rv">
-    <div class="frame" style="transform:none"><img src="img/delete.webp" loading="lazy" width="1600" height="1000" alt="The red Delete for good dialog"></div>
+    <div class="frame" style="transform:none"><img class="dk" src="img/delete-dark.webp" loading="lazy" width="2560" height="1600" alt="The red Delete for good dialog"><img class="lt" src="img/delete-light.webp" loading="lazy" width="2560" height="1600" alt="The red Delete for good dialog"></div>
     <p class="cap" data-t="s_cap">The delete-for-good dialog: red, and clear that there is no way back.</p>
   </div>
 </div></section>
@@ -84,7 +85,7 @@
     <div class="row rv"><div><h3 data-t="d2h">Portable (zip)</h3><p data-t="d2p">suika.exe, the licence and the README. Nothing is installed.</p><p><code class="n2">suika-0.7.1-portable.zip</code></p><p class="hash h2">SHA-256 0f36dc5c4d77a1ad458d058a41d12913f8135d843aba29d9f7a88ae64214d1f3</p></div><a class="btn a2" href="https://gitlab.com/-/project/85922726/uploads/cc7be5d48d133b55033bac24a96cb4a2/suika-0.7.1-portable.zip"><span data-t="dl">Download</span></a></div>
   </div>
   <pre>Get-FileHash .\suika-0.7.1-setup.exe -Algorithm SHA256</pre>
-  <p class="note"><span data-t="d_note">Windows 10 (1607 or later) and 11, 64-bit. The builds are not code-signed yet, so Windows SmartScreen may ask you to confirm. Windows on Arm and other systems: build it from source.</span> <a href="changelog.html" data-t="d_all">All versions and release notes</a></p>
+  <p class="note"><span data-t="d_note">Windows 10 (1607 or later) and 11, 64-bit. The builds are not code-signed yet, so Windows SmartScreen may ask you to confirm. Windows on Arm and other systems: build it from source.</span> <a href="releases.html" data-t="d_all">All versions and release notes</a></p>
 </div></section>
 </main>
 <footer>
@@ -93,7 +94,7 @@
   <div class="foot">
     <div>
       <a class="brand" href="index.html"><img src="favicon.svg" alt="">SUIKA</a>
-      <p data-t="f_tag">Find what's eating your disk. Then end it.</p>
+      <p data-t="f_tag">Find what eats your disk. Then end it for good.</p>
       <p style="margin-top:10px" data-t="f_free">Free, open source, MIT licence.</p>
     </div>
     <div>
@@ -105,10 +106,19 @@
       </ul>
     </div>
     <div>
+      <h4 data-t="f_docs">Docs</h4>
+      <ul>
+        <li><a href="overview.html" data-t="tab_overview">Overview</a></li>
+        <li><a href="changelog.html" data-t="tab_changelog">Changelog</a></li>
+        <li><a href="releases.html" data-t="tab_releases">Releases</a></li>
+        <li><a href="license.html" data-t="tab_license">Licence</a></li>
+      </ul>
+    </div>
+    <div>
       <h4 data-t="f_proj">Project</h4>
       <ul>
-        <li><a href="changelog.html" data-t="f_log">Changelog</a></li>
-        <li><a href="license.html" data-t="f_lic">Licence</a></li>
+        <li><a href="development.html" data-t="tab_development">Development</a></li>
+        <li><a href="packaging.html" data-t="tab_packaging">Packaging</a></li>
         <li><a href="https://gitlab.com/kochan4php/suika" data-t="f_src">Source code</a></li>
       </ul>
     </div>

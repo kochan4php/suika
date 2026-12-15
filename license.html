@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Licence · SUIKA</title>
+<title>MIT licence · SUIKA</title>
 <meta name="description" content="SUIKA is a free Windows app that draws your disk as a heatmap: big files red, small ones green. Find what you no longer need and move it to the Recycle Bin. Native Rust, nothing leaves your PC.">
 <meta name="theme-color" content="#14161a">
-<meta property="og:title" content="SUIKA: find what&#x27;s eating your disk, then end it">
+<meta property="og:title" content="SUIKA: find what eats your disk, then end it for good">
 <meta property="og:description" content="Free Windows disk treemap in native Rust. Big files red, small ones green. Nothing leaves your PC.">
-<meta property="og:image" content="img/map.webp">
+<meta property="og:image" content="img/map-dark.webp">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")</script>
 </head>
 <body>
 <header><div class="wrap"><nav>
@@ -19,7 +20,7 @@
     <a href="index.html#what" data-t="nav_what">What it does</a>
     <a href="index.html#safety" data-t="nav_safety">Safety</a>
     <a href="index.html#download" data-t="nav_dl">Download</a>
-    <a href="changelog.html" data-t="nav_log">Changelog</a>
+    <a href="overview.html" data-t="nav_docs">Docs</a>
     <a href="https://gitlab.com/kochan4php/suika">GitLab</a>
   </div>
   <div class="tools">
@@ -27,7 +28,7 @@
     <button id="theme" aria-label="Theme">◐</button>
   </div>
 </nav></div></header>
-<main><div class="wrap page prose"><h1 data-t="lic_h">Licence</h1><p class="sub" data-t="lic_sub">SUIKA is free to use, copy and change under the MIT licence.</p><pre style="margin-top:30px">MIT License
+<main><div class="wrap wide"><a class="back" href="index.html" data-t="back">← Back to the home page</a><nav class="tabs" aria-label="Documentation"><a class="tab" href="overview.html" data-t="tab_overview">Overview</a><a class="tab" href="changelog.html" data-t="tab_changelog">Changelog</a><a class="tab" href="releases.html" data-t="tab_releases">Releases</a><a class="tab" href="development.html" data-t="tab_development">Development</a><a class="tab" href="packaging.html" data-t="tab_packaging">Packaging</a><a class="tab on" href="license.html" data-t="tab_license">Licence</a></nav><h1 class="doc">MIT licence</h1><pre class="lic">MIT License
 
 Copyright (c) 2026 suika contributors
 
@@ -54,7 +55,7 @@ SOFTWARE.</pre></div></main>
   <div class="foot">
     <div>
       <a class="brand" href="index.html"><img src="favicon.svg" alt="">SUIKA</a>
-      <p data-t="f_tag">Find what's eating your disk. Then end it.</p>
+      <p data-t="f_tag">Find what eats your disk. Then end it for good.</p>
       <p style="margin-top:10px" data-t="f_free">Free, open source, MIT licence.</p>
     </div>
     <div>
@@ -66,10 +67,19 @@ SOFTWARE.</pre></div></main>
       </ul>
     </div>
     <div>
+      <h4 data-t="f_docs">Docs</h4>
+      <ul>
+        <li><a href="overview.html" data-t="tab_overview">Overview</a></li>
+        <li><a href="changelog.html" data-t="tab_changelog">Changelog</a></li>
+        <li><a href="releases.html" data-t="tab_releases">Releases</a></li>
+        <li><a href="license.html" data-t="tab_license">Licence</a></li>
+      </ul>
+    </div>
+    <div>
       <h4 data-t="f_proj">Project</h4>
       <ul>
-        <li><a href="changelog.html" data-t="f_log">Changelog</a></li>
-        <li><a href="license.html" data-t="f_lic">Licence</a></li>
+        <li><a href="development.html" data-t="tab_development">Development</a></li>
+        <li><a href="packaging.html" data-t="tab_packaging">Packaging</a></li>
         <li><a href="https://gitlab.com/kochan4php/suika" data-t="f_src">Source code</a></li>
       </ul>
     </div>

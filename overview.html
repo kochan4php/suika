@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · SUIKA</title>
+<meta name="description" content="SUIKA is a free Windows app that draws your disk as a heatmap: big files red, small ones green. Find what you no longer need and move it to the Recycle Bin. Native Rust, nothing leaves your PC.">
+<meta name="theme-color" content="#14161a">
+<meta property="og:title" content="SUIKA: find what eats your disk, then end it for good">
+<meta property="og:description" content="Free Windows disk treemap in native Rust. Big files red, small ones green. Nothing leaves your PC.">
+<meta property="og:image" content="img/map-dark.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")</script>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="brand" href="index.html"><img src="favicon.svg" alt="">SUIKA</a>
+  <div class="links">
+    <a href="index.html#what" data-t="nav_what">What it does</a>
+    <a href="index.html#safety" data-t="nav_safety">Safety</a>
+    <a href="index.html#download" data-t="nav_dl">Download</a>
+    <a href="overview.html" data-t="nav_docs">Docs</a>
+    <a href="https://gitlab.com/kochan4php/suika">GitLab</a>
+  </div>
+  <div class="tools">
+    <button id="lang" aria-label="Language">ID</button>
+    <button id="theme" aria-label="Theme">◐</button>
+  </div>
+</nav></div></header>
+<main><div class="wrap wide"><a class="back" href="index.html" data-t="back">← Back to the home page</a><nav class="tabs" aria-label="Documentation"><a class="tab on" href="overview.html" data-t="tab_overview">Overview</a><a class="tab" href="changelog.html" data-t="tab_changelog">Changelog</a><a class="tab" href="releases.html" data-t="tab_releases">Releases</a><a class="tab" href="development.html" data-t="tab_development">Development</a><a class="tab" href="packaging.html" data-t="tab_packaging">Packaging</a><a class="tab" href="license.html" data-t="tab_license">Licence</a></nav><h1 class="doc">Overview</h1><div class="md"><p>Every file and folder is a box sized by what it takes up, big ones red, small ones green, like a stock market heatmap. Open the big ones, find what you no longer need, and move it to the Recycle Bin.
+A Windows app in Rust and <a href="https://iced.rs">iced</a> that runs on your machine only.</p>
+<h2 id="install">Install</h2>
+<p>Download <code>suika-&lt;version&gt;-setup.exe</code> from the <a href="https://gitlab.com/kochan4php/suika/-/releases">latest release</a> and run it.</p>
+<ul>
+<li>Installs for you alone, without administrator rights, on Windows 10 (1607 or later) and 11. Uninstall from <strong>Settings › Apps</strong>.</li>
+<li>Adds suika to Start, and <strong>Open in suika</strong> to Explorer's right-click menu for folders and drives (on Windows 11, under <strong>Show more options</strong>).</li>
+<li>On a Windows on Arm PC, take <code>suika-&lt;version&gt;-arm64-setup.exe</code> when the release has one.</li>
+<li>The installer is not code-signed, so Windows SmartScreen may warn first.</li>
+</ul>
+<p>Or download <code>suika-&lt;version&gt;-portable.zip</code> from the same release, unzip it anywhere and run <code>suika.exe</code>: nothing is installed, and you update it by hand. The winget manifest is in <a href="https://gitlab.com/kochan4php/suika/-/blob/main/packaging/"><code>packaging/</code></a>.</p>
+<h2 id="use">Use</h2>
+<p>Pick a drive, <strong>All drives</strong>, a folder such as <strong>Downloads</strong> or <strong>AppData</strong>, or one scanned before on the start screen, drop a folder on the window, or run <code>suika C:\some\folder</code>. A network share such as <code>\\server\share</code> works too; one that does not answer within 15 seconds is given up on. Each sub-folder becomes a group of boxes; hover over one for its path, size and share.</p>
+<p>The start screen lists the folders you scanned recently: ★ pins one to the top, under <strong>Pinned</strong>. It also says how much the Recycle Bin holds, with <strong>Open it</strong> to look inside (suika never empties it), and lists the folders you leave out of scans. Each drive card shows the drive's name, its file system, whether it is an SSD or a hard disk, <strong>Almost full</strong> when less than a tenth is free, and, once suika has seen it fill over a few scans, about when it will be full; removable and network drives sit in a group of their own. <strong>Since the scan before</strong> lists the folders that grew most between the last two scans of a folder. <code>Tab</code> and the arrow keys go from card to card, <code>Enter</code> opens the one with the ring round it.</p>
+<p>A folder or drive scanned before opens at once from its last map, at its top, marked <strong>Map from …</strong> in the bottom bar with <strong>Reload</strong> beside it, which scans it again on the scanning screen and comes back to the folder you were on; until then nothing can be moved, compressed or linked, and an item goes to the Recycle Bin or is deleted only if it is still what the map shows when checked against the disk: a file the same size, a folder measuring the same again. A map opens with the colours you left it with. Opening another folder keeps the map you were on: <strong>Open maps</strong> on the start screen, the tabs above the map and <code>Ctrl+Tab</code> go back to it as you left it, and <code>Ctrl+W</code> closes the one on screen. Scanning shows how far it is and about how long is left, from the drive's used space or the folder's size at its last scan.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Mouse / key</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Click</td>
+<td>Select</td>
+</tr>
+<tr>
+<td><code>Ctrl</code>+click</td>
+<td>Pick several items, or take one out again</td>
+</tr>
+<tr>
+<td>Drag a rectangle (<code>Ctrl</code> to add)</td>
+<td>Pick every box inside it, a whole folder as one</td>
+</tr>
+<tr>
+<td>Right-click</td>
+<td>Open, Show in Explorer, Copy path, Properties, Open in Terminal, Find similar files, Leave out of scans, Move to another folder…, Compress (NTFS), Move to Recycle Bin</td>
+</tr>
+<tr>
+<td>Middle-click</td>
+<td>Show the item in Explorer</td>
+</tr>
+<tr>
+<td>Mouse wheel</td>
+<td>Open the folder under the pointer / back up</td>
+</tr>
+<tr>
+<td><code>Ctrl</code>+wheel, touchpad pinch</td>
+<td>The same, a step at a time</td>
+</tr>
+<tr>
+<td>Arrow keys</td>
+<td>Select the item alongside</td>
+</tr>
+<tr>
+<td>Double-click, <code>Enter</code></td>
+<td>Open a folder</td>
+</tr>
+<tr>
+<td><code>Backspace</code></td>
+<td>Up one level</td>
+</tr>
+<tr>
+<td><code>Alt+←</code> / <code>Alt+→</code>, mouse back / forward</td>
+<td>Back to the folder shown before / forward again (back goes up when there is nothing before)</td>
+</tr>
+<tr>
+<td><code>Home</code></td>
+<td>Back to the top of the scan</td>
+</tr>
+<tr>
+<td><code>Delete</code></td>
+<td>Move the selection, or every picked item, to the Recycle Bin</td>
+</tr>
+<tr>
+<td><code>Shift+Delete</code></td>
+<td>Delete the selection, or every picked item, for good</td>
+</tr>
+<tr>
+<td><code>Ctrl+Z</code></td>
+<td>Put back what was last moved to the Recycle Bin</td>
+</tr>
+<tr>
+<td><code>Ctrl+C</code></td>
+<td>Copy the selection's path</td>
+</tr>
+<tr>
+<td><code>Alt+Enter</code></td>
+<td>Windows' Properties of the selection, or of the folder on screen</td>
+</tr>
+<tr>
+<td><code>Ctrl+K</code></td>
+<td>The command palette: every command by name, and the folders of the map</td>
+</tr>
+<tr>
+<td><code>Ctrl+Tab</code> / <code>Ctrl+Shift+Tab</code>, <code>Ctrl+W</code></td>
+<td>The next or previous open map; close the one on screen</td>
+</tr>
+<tr>
+<td><code>Ctrl+L</code>, <strong>List</strong></td>
+<td>The folder on screen as a table, sorted by any column</td>
+</tr>
+<tr>
+<td><code>Ctrl+F</code>, <code>/</code></td>
+<td>Find by name, <code>*.mp4</code> for an ending, or filters such as <code>size&gt;1GB age&gt;1y</code></td>
+</tr>
+<tr>
+<td><code>Enter</code> / <code>F3</code>, <code>Shift+F3</code></td>
+<td>Next and previous match, while finding</td>
+</tr>
+<tr>
+<td><code>F5</code> / <code>Shift+F5</code></td>
+<td>Rescan the folder on screen, or at the top only what changed / everything</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>Cancel, close, or clear the selection</td>
+</tr>
+</tbody>
+</table></div>
+<p>Find's filters pick out files only: <code>size&gt;1GB</code> or <code>size&lt;10MB</code>, <code>age&gt;1y</code> or <code>age&lt;30d</code> for when a file last changed (in <code>h</code>, <code>d</code>, <code>w</code>, <code>m</code> and <code>y</code>), <code>type:video</code> (or <code>audio</code>, <code>images</code>, <code>archives</code>, <code>apps</code>, <code>code</code>, <code>documents</code>), <code>ext:iso</code> for an ending, <code>path:Downloads</code> for a folder anywhere above the file (<code>path:</code> with a <code>\</code> matches the path from the top of the scan), and <code>name:"two words"</code> for an exact name. They combine with each other and with a name: <code>*.iso size&gt;1GB age&gt;6m</code>. <strong>Keep</strong> puts what you typed under the search box as a chip that runs it again with one click; ✕ forgets it.</p>
+<p><strong>Clean up</strong> in the top bar opens eleven lists, most with a tick per item, and <strong>Select all</strong> above them, to move several to the Recycle Bin together, and <strong>Save</strong> to keep the list as a spreadsheet:</p>
+<ul>
+<li>
+<p><strong>Details</strong>: the selection, or the folder on screen: its size at each scan suika kept, as bars, what kinds of file fill it and how long ago they were written. <strong>Compare with</strong> picks which earlier scan the <strong>Change</strong> colours compare with.</p>
+</li>
+<li>
+<p><strong>Rebuild</strong>: every <code>node_modules</code>, <code>target</code>, <code>.next</code> and the like in the scan, largest first.</p>
+</li>
+<li><strong>Caches</strong>: what browsers and developer tools keep in your profile, such as Chrome's and Edge's caches, pip, Yarn, pnpm, Cargo and NuGet, each with the official way to clear it. <code>Temp</code> is listed but emptied from inside, never removed.</li>
+<li><strong>Largest</strong>: the 100 largest files anywhere in the scan.</li>
+<li><strong>Copies</strong>: <strong>Find duplicates</strong> reads files of 1 MB or more with the same size and lists those with the same contents, compared byte for byte. Further hard links and files kept only in OneDrive are left out, and one copy of each file can never be ticked or picked, however you pick.</li>
+<li><strong>Grew</strong>: the folders and files that grew most since the last full scan of the same folder.</li>
+<li><strong>Old</strong>: files of 100 MB or more that have not changed for a year.</li>
+<li><strong>Empty</strong>: folders with nothing in them, and files of zero bytes.</li>
+<li><strong>Endings</strong>: how much each file ending (<code>.mp4</code>, <code>.iso</code>…) takes; click one to find those files.</li>
+<li><strong>Found</strong>: what the search finds, largest first.</li>
+<li><strong>Moved</strong>: what went to the Recycle Bin from this map, each batch with <strong>Put back</strong>, not only the last.</li>
+</ul>
+<p>In <strong>Copies</strong>, <strong>Link</strong> beside a group keeps one file under every name: after a dialog, each copy is checked byte for byte again, goes to the Recycle Bin, and a hard link to the first takes its place.</p>
+<p><strong>Tiles</strong> (flat, soft or cushion), <strong>Labels</strong> (small, medium or large) and <strong>Sizes on the tiles</strong> change how the map is drawn; they are on the start screen and under <strong>Settings</strong> at the top of the map, beside <strong>Home</strong>, which goes back to the start screen. <strong>What's new</strong> on the start screen shows the changelog.</p>
+<p>The strip under the top bar shows what kinds of file fill the folder on screen. Click a kind to colour the map by type with only those files lit; click it again or press <code>Esc</code> to light every kind again. <strong>Export</strong> in the bottom bar saves the folder on screen as a spreadsheet (CSV, every item) or a web page (the map as a picture and a summary), to a file you name.</p>
+<p>While a folder's map is open, suika watches it: when something in it changes on disk, the bottom bar says so, and <code>F5</code> at the top of the scan scans again only the folders that changed. Run as administrator on a whole NTFS drive, it asks the drive's change journal instead, and the drive's last map opens up to date: only the folders changed since are scanned again, with no Reload needed. When too much changed to tell, it scans everything.</p>
+<p><strong>Leave out of scans</strong> on a folder's right-click menu skips that folder in every scan from then on; the bottom bar counts what was left out, and ✕ beside it on the start screen scans it again. The start screen also takes names to leave out wherever they are, such as <code>*.tmp</code> or <code>node_modules</code>, with <code>*</code> and <code>?</code> for any letters.</p>
+<h3 id="command-line">Command line</h3>
+<pre><code class="language-powershell">suika --report report.csv C:\some\folder      # or report.json, or report.html, the web page
+suika --compare before.csv after.csv [changes.csv]
+suika --top 20 C:\some\folder
+</code></pre>
+<p><code>--report</code> scans the folder without a window and writes the report to the file you name, nothing else: CSV for a spreadsheet, JSON with the same items for a script, or the web page, which also breaks the folder down by kind of file, lists the largest, old, rebuildable and empty items, and compares with the last full scan suika keeps of that folder. <code>--compare</code> lists what grew, shrank, came or went between two CSV reports, largest change first, and with a third file name writes every change there. <code>--top</code> prints the largest files and the largest folders in the folder and writes nothing. All three are handy in a scheduled task.</p>
+<h3 id="colours">Colours</h3>
+<p><strong>Colour</strong> in the top bar, or <strong>Colour the map by</strong> on the start screen, picks what the colours mean:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Colour</th>
+<th>Size (default)</th>
+<th>Share of the view</th>
+<th>Change since last scan</th>
+<th>Last changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#f63538</code></td>
+<td>≥ 5 GB</td>
+<td>≥ 25%</td>
+<td>≥ +1 GB</td>
+<td>≥ 2 years ago</td>
+</tr>
+<tr>
+<td><code>#bf4045</code></td>
+<td>≥ 1 GB</td>
+<td>≥ 10%</td>
+<td>≥ +100 MB</td>
+<td>≥ 1 year</td>
+</tr>
+<tr>
+<td><code>#8b444e</code></td>
+<td>≥ 250 MB</td>
+<td>≥ 4%</td>
+<td>≥ +10 MB</td>
+<td>≥ 6 months</td>
+</tr>
+<tr>
+<td><code>#414554</code></td>
+<td>≥ 50 MB</td>
+<td>≥ 1.5%</td>
+<td>within 10 MB</td>
+<td>≥ 1 month</td>
+</tr>
+<tr>
+<td><code>#35764e</code></td>
+<td>≥ 10 MB</td>
+<td>≥ 0.5%</td>
+<td>≤ −10 MB</td>
+<td>≥ 1 week</td>
+</tr>
+<tr>
+<td><code>#2f9e4f</code></td>
+<td>≥ 1 MB</td>
+<td>≥ 0.1%</td>
+<td>≤ −100 MB</td>
+<td>≥ 1 day</td>
+</tr>
+<tr>
+<td><code>#30cc5a</code></td>
+<td>&lt; 1 MB</td>
+<td>&lt; 0.1%</td>
+<td>≤ −1 GB</td>
+<td>today</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Type</strong> gives video, audio, images, archives, apps, code, documents and rebuildable folders a colour each instead. <strong>Change</strong> compares with the last full scan of the same folder, which suika keeps
+for that purpose.</p>
+<p><strong>Look</strong> on the start screen picks a dark or light window, or follows Windows. <strong>Buttons in the Windows accent colour</strong> takes the colour Windows is set to, darkened where white text would not read on it, and <strong>Language</strong> switches the window between English and Bahasa Indonesia (reports stay in English). <strong>Orange and blue for red and green</strong> swaps the colours above for a scale that people who do not tell red from green can read; the map itself stays dark either way.</p>
+<h3 id="removing">Removing</h3>
+<ul>
+<li><code>Delete</code> moves items to the Recycle Bin after a dialog that lists every one, and <code>Ctrl+Z</code> puts them back. The folder on screen, the folders above it and whole drives cannot be removed.</li>
+<li><code>Shift+Delete</code> deletes for good, after a red dialog that says it cannot be undone. Links and junctions inside a folder are removed, never followed.</li>
+<li><strong>Move to another folder…</strong> moves an item into a folder you pick, after a dialog. On the same drive it is renamed there. On another drive it is copied, the copy is checked file by file against the original, and only then does the original go to the Recycle Bin, where <code>Ctrl+Z</code> finds it. Nothing in the folder is overwritten, and a folder holding links, junctions or files kept only online is refused.</li>
+<li><strong>Compress (NTFS)</strong> compresses an item with Windows' own <code>compact.exe</code>, after a dialog; programs read the files as before, and the bottom bar says what it saved.</li>
+<li>Each item is checked against the scan first; one that changed since is left alone.</li>
+<li>What Windows keeps for itself cannot be removed: <code>pagefile.sys</code>, <code>hiberfil.sys</code>, <code>swapfile.sys</code>, <code>WinSxS</code>, <code>Windows.old</code>, <code>$Recycle.Bin</code> and <code>System Volume Information</code>. Hover over one for what it is and the way Windows offers to make it smaller; <strong>Storage settings</strong> in the bottom bar opens Windows' own Storage settings, where Disk Cleanup and Storage Sense are.</li>
+</ul>
+<h3 id="sizes">Sizes</h3>
+<ul>
+<li><strong>Listed | On disk</strong> at the bottom right switches between the size files report and the space they really take: compressed and sparse files at what they hold, files kept only in OneDrive at nothing,
+  hard links once.</li>
+<li>Links and junctions are never followed. Folders that cannot be read are skipped and counted in the bottom bar.</li>
+<li>Run as administrator, suika reads a whole NTFS drive from its file table, in seconds rather than minutes. <strong>Restart as administrator</strong> on the start screen does that; it opens the drive for reading
+  only.</li>
+</ul>
+<h2 id="privacy-and-updates">Privacy and updates</h2>
+<p>suika writes only to <code>%LOCALAPPDATA%\suika</code>: recent and pinned folders, kept searches, the folders and names to leave out, a record of each full scan for <strong>Change</strong> (the latest six of each folder), the last map of each folder to open it at once, where each map was left, what grew between the last two scans, how full each drive was at its last scans, the window's size and place and the switches as you left them, update settings and a downloaded update. Records of folders no longer in the recent list go after 90 days. Delete the folder to forget it all. The exceptions are <strong>Export</strong> and <strong>Save</strong>, which write the file you name in the Save dialog and nothing else, the command line, which writes only the file named on it, and what you ask of the items on the map after a dialog: moving them to another folder, compressing them, and linking copies.</p>
+<p>It uses the network for one thing: once a day it asks GitLab whether a newer suika is out, one HTTPS request that sends nothing about you or your files. If there is, a green strip offers <strong>Update and
+restart</strong>. Untick <strong>Check for a new version once a day</strong> on the start screen to turn it off.</p>
+<h2 id="building">Building</h2>
+<p>You need <a href="https://rustup.rs">Rust</a>, Visual Studio or its free <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/">Build Tools</a> with the <em>Desktop development with C++</em> workload, and
+<a href="https://nsis.sourceforge.io/Download">NSIS 3</a> for the installer.</p>
+<pre><code class="language-powershell">git clone https://gitlab.com/kochan4php/suika.git
+cd suika
+cargo run --release
+powershell -ExecutionPolicy Bypass -File installer\build.ps1   # the installer
+</code></pre>
+<p><code>rust-toolchain.toml</code> picks the MSVC toolchain; if the build asks for <code>dlltool</code>, Cargo is using the GNU one instead. <code>target\release\suika.exe</code> is the whole app and needs nothing else installed.</p>
+<h2 id="development">Development</h2>
+<pre><code class="language-powershell">cargo test
+cargo clippy --all-targets -- -D warnings
+cargo fmt --check
+cargo test snapshots -- --ignored --test-threads=3  # every screen to target/snapshots/
+cargo deny check                         # licences, advisories and sources
+cargo test write_icon -- --ignored       # after changing src/icon.rs
+cargo test write_readme_images -- --ignored  # this page's slice and legend
+cargo test the_file_table_agrees -- --ignored  # as administrator
+cargo test the_journal_sees -- --ignored       # as administrator
+cargo test keep_renders_as_reference -- --ignored  # later snapshot runs must match these renders
+cargo test --release bench -- --ignored --nocapture --test-threads=1  # memory and timings
+</code></pre>
+<p>CI checks every push on Windows. To release, set the version in <code>Cargo.toml</code>, give it a section in <code>CHANGELOG.md</code> and push the tag <code>vX.Y.Z</code>: the pipeline builds the installer and publishes the release, or <code>installer\release.ps1</code> does the same from your machine with a GitLab token in <code>GITLAB_TOKEN</code>. <code>installer\build.ps1 -Arch arm64</code> builds for Windows on Arm, and it signs the builds when <code>SUIKA_SIGN_PFX</code> or <code>SUIKA_SIGN_THUMBPRINT</code> is set; see <a href="packaging.html"><code>packaging/README.md</code></a>. <code>CLAUDE.md</code> describes the code and its rules.</p>
+<h2 id="license">License</h2>
+<p>MIT</p>
+<p>The interface font, <a href="https://github.com/rsms/inter">Inter</a>, is © The Inter Project Authors under the SIL Open Font License 1.1 (<code>assets/fonts/Inter-LICENSE.txt</code>).</p></div></div></main>
+<footer>
+<div class="heat" aria-hidden="true"><i style="background:#f63538"></i><i style="background:#bf4045"></i><i style="background:#8b444e"></i><i style="background:#424655"></i><i style="background:#35764e"></i><i style="background:#2e9e50"></i><i style="background:#30cc5a"></i></div>
+<div class="wrap">
+  <div class="foot">
+    <div>
+      <a class="brand" href="index.html"><img src="favicon.svg" alt="">SUIKA</a>
+      <p data-t="f_tag">Find what eats your disk. Then end it for good.</p>
+      <p style="margin-top:10px" data-t="f_free">Free, open source, MIT licence.</p>
+    </div>
+    <div>
+      <h4 data-t="f_prod">Product</h4>
+      <ul>
+        <li><a href="index.html#what" data-t="nav_what">What it does</a></li>
+        <li><a href="index.html#safety" data-t="nav_safety">Safety</a></li>
+        <li><a href="index.html#download" data-t="nav_dl">Download</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-t="f_docs">Docs</h4>
+      <ul>
+        <li><a href="overview.html" data-t="tab_overview">Overview</a></li>
+        <li><a href="changelog.html" data-t="tab_changelog">Changelog</a></li>
+        <li><a href="releases.html" data-t="tab_releases">Releases</a></li>
+        <li><a href="license.html" data-t="tab_license">Licence</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-t="f_proj">Project</h4>
+      <ul>
+        <li><a href="development.html" data-t="tab_development">Development</a></li>
+        <li><a href="packaging.html" data-t="tab_packaging">Packaging</a></li>
+        <li><a href="https://gitlab.com/kochan4php/suika" data-t="f_src">Source code</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-t="f_req">Requirements</h4>
+      <ul>
+        <li><span data-t="f_r1">Windows 10 (1607+) and 11, 64-bit</span></li>
+        <li><span data-t="f_r2">Installs without administrator rights</span></li>
+        <li><span data-t="f_r3">No telemetry</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal"><span data-t="f_copy">© 2026 suika contributors · MIT licence</span><span data-t="f_r">Suika is Japanese for watermelon: green outside, red inside. 西瓜</span></div>
+</div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

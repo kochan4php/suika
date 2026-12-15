@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development · SUIKA</title>
+<meta name="description" content="SUIKA is a free Windows app that draws your disk as a heatmap: big files red, small ones green. Find what you no longer need and move it to the Recycle Bin. Native Rust, nothing leaves your PC.">
+<meta name="theme-color" content="#14161a">
+<meta property="og:title" content="SUIKA: find what eats your disk, then end it for good">
+<meta property="og:description" content="Free Windows disk treemap in native Rust. Big files red, small ones green. Nothing leaves your PC.">
+<meta property="og:image" content="img/map-dark.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")</script>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="brand" href="index.html"><img src="favicon.svg" alt="">SUIKA</a>
+  <div class="links">
+    <a href="index.html#what" data-t="nav_what">What it does</a>
+    <a href="index.html#safety" data-t="nav_safety">Safety</a>
+    <a href="index.html#download" data-t="nav_dl">Download</a>
+    <a href="overview.html" data-t="nav_docs">Docs</a>
+    <a href="https://gitlab.com/kochan4php/suika">GitLab</a>
+  </div>
+  <div class="tools">
+    <button id="lang" aria-label="Language">ID</button>
+    <button id="theme" aria-label="Theme">◐</button>
+  </div>
+</nav></div></header>
+<main><div class="wrap wide"><a class="back" href="index.html" data-t="back">← Back to the home page</a><nav class="tabs" aria-label="Documentation"><a class="tab" href="overview.html" data-t="tab_overview">Overview</a><a class="tab" href="changelog.html" data-t="tab_changelog">Changelog</a><a class="tab" href="releases.html" data-t="tab_releases">Releases</a><a class="tab on" href="development.html" data-t="tab_development">Development</a><a class="tab" href="packaging.html" data-t="tab_packaging">Packaging</a><a class="tab" href="license.html" data-t="tab_license">Licence</a></nav><h1 class="doc">Development</h1><div class="md"><h1 id="claudemd">CLAUDE.md</h1>
+<p>suika is a desktop disk treemap drawn like a stock market heatmap. Rust and iced, nothing else. <code>README.md</code> covers what it does; this file covers how to work on it.</p>
+<h2 id="constraints">Constraints</h2>
+<ol>
+<li>Pure Rust UI with iced. No webview, no Tauri, no JavaScript.</li>
+<li>Five dependencies, each for one job: <code>iced</code> (UI, with <code>canvas</code> and <code>tokio</code> for the progress timer), <code>rayon</code> (parallel scan), <code>trash</code> (Recycle Bin), <code>rfd</code> (folder picker), <code>opener</code> (show in
+   Explorer). Before adding one, check whether std or one of these already does it, and say what it replaces. <code>iced_test</code> is a dev-dependency only, for the snapshot renders. Windows calls (kernel32,
+   user32, gdi32, dwmapi, dxgi, advapi32, shell32, ole32 and winhttp) are declared by hand rather than through a bindings crate, all in <code>src/win/</code>, one file per DLL; the modules that make them keep their own safe wrappers, with a
+   <code>SAFETY</code> comment at each call; <code>update.rs</code> also reads JSON itself rather than adding serde, and <code>app/pixels.rs</code> (tests only) reads PNG itself rather than adding png. <code>build.rs</code> calls the SDK's <code>rc.exe</code> itself rather than using a resource crate, and embeds a manifest that asks for the segment heap.</li>
+<li>Removal goes through <code>recycle.rs</code>, after a confirmation dialog that lists every item, and never for the folder on screen, a folder above it, the scanned root, a whole drive or what Windows keeps for itself (<code>system.rs</code>; all in <code>Map::removable</code>). It
+   moves to the Recycle Bin (<code>trash::delete</code>); deleting for good (<code>recycle::delete</code>) happens only from <code>Shift+Delete</code>, through a red dialog that says it cannot be undone, checks each item against the
+   scan first and never follows a link or junction. No other code path deletes anything but suika's own files in its data folder. Undo restores only the items suika moved, matched by place and time,
+   and never overwrites. The duplicates list never lets every copy of a file be ticked (<code>Map::last_copy</code>), and a cache the system expects to be there (<code>Temp</code>) cannot be ticked whole. (The
+   installer's uninstaller also deletes the files it installed, and nothing else.) The other changes to items on disk the user can ask for go the same way, each after its own dialog
+   (<code>map::Action</code>), only for what <code>Map::removable</code> allows and never on a map read back from the cache until it is reloaded (<code>Map::cached</code>), except the Recycle Bin and <code>Shift+Delete</code>, which may act on one (<code>Map::can_bin</code>) because each item is measured again just before (<code>scan::unchanged_since</code>: a file the same size, a folder scanned again to the same size) and refused if it differs: <strong>Move to another folder</strong> (<code>recycle::relocate</code>) renames on the same drive, and on
+   another copies with <code>create_new</code>, refuses links, junctions and online-only files, checks the copy file by file and only then sends the original to the Recycle Bin; <strong>Compress (NTFS)</strong>
+   (<code>compress.rs</code>) runs Windows' <code>compact.exe</code> on that one item; <strong>Link</strong> in Copies (<code>recycle::link_copy</code>) checks a copy byte for byte against the one kept, sends it to the Recycle Bin and
+   puts a hard link in its place. The errors of these checks are <code>error::Error</code>.</li>
+<li>The scanner never follows symlinks or junctions, and leaves out the folders the user listed (<code>excluded</code> in the data folder). Reading a drive's file table (<code>mft.rs</code>, as administrator, whole NTFS drives only) leaves them out the same way, opens the volume for reading only,
+   and on anything unexpected returns <code>None</code> so the drive is walked instead; it must never write to the volume. The change journal (<code>usn.rs</code>) is read the same way, never created, changed or deleted, and on anything unexpected the rescan covers everything. The watch on an open map (<code>watch.rs</code>) opens the folder only to list it. The duplicate finder (<code>dupes.rs</code>) only reads files, only when the user asks, and
+   skips any file the scan saw take nothing on disk (a further hard link, or a file kept only in OneDrive, which reading would download) or that has changed size or is marked online-only.</li>
+<li>suika writes only to its own data folder (<code>store.rs</code>), never next to what it scans, and works without it. The exceptions are <strong>Export</strong> (<code>report.rs</code>) and <strong>Save</strong> on a list (<code>app/panel.rs</code>), which write only to the file
+   the user names in the rfd Save dialog, the command line (<code>cli.rs</code>: <code>--report</code>, <code>--compare</code>), which writes only the file named on it, and the changes of constraint 3, after their dialogs. The data folder also holds the last map of each folder (<code>cache/</code>, <code>cache.rs</code> and <code>Tree::write_to</code>, with where the change journal stood so that a map read back as administrator is brought up to date from it, written straight to the file and refused whole when damaged; a map put aside in a tab lets go of its tree there, <code>Map::shelve</code>, and reads it back in the same order, so its <code>NodeId</code>s hold), the earlier records of each folder (<code>history/&lt;hash&gt;-&lt;at&gt;.tsv</code>) and where each map was left (<code>views.txt</code>). A scan writes each folder it finishes there as it goes once its records pass 16 MB (<code>spill.rs</code>, <code>scan-*.partial</code>, deleted on close), so the walk holds only the folders still being listed and the tree is read back from the file, never beside the scan; <code>heap.rs</code> then hands the freed pages back to Windows, and does so every 5 seconds on a thread of its own, as the segment heap keeps freed pages until told. A tree's three parts, when past 1 MB, live in files there mapped into memory (<code>mapped.rs</code>, <code>map-*.partial</code>, opened by suika alone and deleted on close, crash or not), so Windows pages them in and out and they are no part of suika's private memory; <code>main</code> turns this on, so tests and the command line keep trees in memory. Tests use <code>Store::none()</code> or a scratch folder, never the user's real data folder.</li>
+<li>English for code, comments, docs and commit messages.</li>
+<li>The network is used for updates only (<code>update.rs</code>): one HTTPS GET to the GitLab releases API a day at most, while the start screen's switch is on, and the installer download the user asks for.
+   Nothing about the user or their files is ever sent. A release's page and installer must be on the site it was described from. Tests use a server on <code>127.0.0.1</code>, never gitlab.com; when running the
+   app by hand, set <code>SUIKA_UPDATE_URL</code> to a closed local port such as <code>http://127.0.0.1:9/latest</code>.</li>
+</ol>
+<h2 id="commands">Commands</h2>
+<pre><code class="language-bash">cargo test
+cargo clippy --all-targets -- -D warnings
+cargo fmt --check
+cargo run -- C:\some\folder      # opens straight onto that folder
+cargo test snapshots -- --ignored --test-threads=3  # every screen to target/snapshots/*.png, ~30 s
+cargo test write_icon -- --ignored # after changing src/icon.rs
+cargo test write_readme_images -- --ignored # the README's slice and legend
+cargo test a_scratch_file_goes_to_the_bin -- --ignored  # real Recycle Bin, scratch file
+cargo test the_file_table_agrees -- --ignored  # needs an administrator terminal: ask the user
+cargo test the_journal_sees -- --ignored  # needs an administrator terminal: ask the user
+cargo test a_new_file_is_seen -- --ignored  # the watch, on a scratch folder
+cargo test keep_renders_as_reference -- --ignored  # after the snapshots: later runs must match them
+cargo test --release bench -- --ignored --nocapture --test-threads=1  # memory and timings
+$env:SUIKA_BENCH_ROOT = 'C:\'; cargo test --release bench_memory_of_a_real -- --ignored --nocapture  # where the memory of a real drive goes, part by part (only reads); '*' for every drive
+$env:SUIKA_BENCH_CACHE = '&lt;data folder&gt;\cache\&lt;file&gt;.bin'; cargo test --release bench_memory_of_a_kept -- --ignored --nocapture  # what each list, the measure switch and the history take on a kept map (only reads)
+powershell -ExecutionPolicy Bypass -File installer\build.ps1 [-Arch x64|arm64|all]  # setup.exe and portable zip, needs NSIS
+cargo deny check                    # licences, advisories, sources (deny.toml)
+powershell -ExecutionPolicy Bypass -File installer\release.ps1 -DryRun [-SkipTagCheck]  # release from this machine, without releasing
+powershell -ExecutionPolicy Bypass -File scripts\check.ps1 [-Snapshots] [-Release]  # fmt, clippy, test, deny; stops at the first failure
+powershell -ExecutionPolicy Bypass -File installer\test-release.ps1  # release.ps1 against a mock API on 127.0.0.1, dummy files and token
+powershell -ExecutionPolicy Bypass -File installer\test-install.ps1 [-Setup &lt;setup.exe&gt;]  # silent install and uninstall in a %TEMP% scratch folder
+$env:ICED_TEST_BACKEND = &quot;tiny-skia&quot;; cargo test snapshots -- --ignored --test-threads=3  # the same renders on the CPU, alike on every machine
+</code></pre>
+<p>In a release build the bench fails past about twice the measured memory and times (bounds in <code>bench.rs</code>, with <code>bench_startup</code> for what runs before the first frame); after a change meant to cost more, update the measured values and bounds together. A tiny-skia render is named <code>&lt;screen&gt;-tiny-skia.png</code> and compared with a reference of the same name, so references from both renderers can sit side by side.</p>
+<p>The snapshot tests are split into groups that render side by side; more than three threads makes them slower, as the renderers contend for the GPU. When <code>target/snapshots/reference</code> holds earlier renders, each render must match its reference within a small tolerance (<code>app/pixels.rs</code>), else the test fails naming the screen; after a change meant to show, keep the new renders as reference. <code>snapshots_looks</code> renders the light look and the safe colours, which are global, while holding <code>LOOKS</code>, so nothing else renders meanwhile; no other test may flip them.</p>
+<p><code>.gitlab-ci.yml</code> runs the first three and <code>cargo deny check</code>; a tag <code>vX.Y.Z</code> must match <code>Cargo.toml</code> and have a <code>CHANGELOG.md</code> section, and then builds the installer and the release. Its Windows jobs go
+to the runner tagged <code>WINDOWS_RUNNER_TAG</code> (default <code>saas-windows-medium-amd64</code>, GitLab's hosted runner); set it in Settings › CI/CD › Variables to a self-hosted Windows runner's tag. Its release job
+needs a Linux Docker runner. <code>.github/workflows/check.yml</code> runs the same checks on <code>windows-latest</code> for a GitHub mirror. Neither can be run locally: after changing them, check the YAML parses and say
+they are unverified until pushed.</p>
+<p><code>installer\build.ps1</code> builds <code>target\installer\suika-&lt;version&gt;-setup.exe</code> and beside it <code>suika-&lt;version&gt;-portable.zip</code> (suika.exe, LICENSE, README.md). <code>-Arch arm64</code> builds <code>-arm64-setup.exe</code> and <code>-arm64-portable.zip</code>, and needs the Visual Studio component <code>Microsoft.VisualStudio.Component.VC.Tools.ARM64</code>; <code>-Arch all</code> skips arm64 with a warning without it. It signs suika.exe and setup.exe when <code>SUIKA_SIGN_PFX</code> (with <code>SUIKA_SIGN_PASSWORD</code>) or <code>SUIKA_SIGN_THUMBPRINT</code> is set, timestamped by <code>SUIKA_SIGN_TIMESTAMP</code>, else builds them unsigned; never commit a certificate or print its password. <code>update.rs</code> picks the arm64 installer only in an arm64 build.</p>
+<p>While the namespace has no CI minutes, releases are made locally with <code>installer\release.ps1</code>. It checks the tag vX.Y.Z is HEAD here and on origin, that the tree is clean and that CHANGELOG.md has the
+section, builds, uploads the files and creates the release <code>suika X.Y.Z</code> through the GitLab API with a token in <code>GITLAB_TOKEN</code> (the setup.exe and the portable zip as package links; it stops if a release for the tag exists) and rewrites the winget manifests under <code>packaging/</code> for the new
+version; commit those afterwards and submit them as <code>packaging/README.md</code> says. It stops without a token, and never prints it. <code>-Api</code> (or <code>SUIKA_GITLAB_API</code>), <code>-Built &lt;dir&gt;</code> and <code>-ManifestDir &lt;dir&gt;</code> are for <code>installer\test-release.ps1</code>; <code>-SkipTagCheck</code> works without <code>-DryRun</code> only against another <code>-Api</code>. Always run <code>-DryRun</code> first, which writes the manifests under
+<code>target\installer\dry-run</code>; never run it without <code>-DryRun</code> unless the user asks for the release.</p>
+<p><code>deny.toml</code> allows only the licences the Windows dependency tree uses and only crates.io as a source; duplicate versions warn. A new dependency with another licence needs a line there, and an
+advisory is fixed or ignored with a reason, never silenced in bulk.</p>
+<p>Test the installer only with a scratch folder (<code>setup.exe /S /D=&lt;folder&gt;</code>, then <code>uninstall.exe /S</code>), never by installing over the user's own copy; <code>installer\test-install.ps1</code> does this and checks the shared entries are left as they were. <code>uninstall.exe /S</code> returns before it is done: wait for the folder to go. A copy installed outside the default folder while another copy owns the shared entries (the Apps entry, Start menu, Explorer menu) does not take them over, and its uninstaller leaves them alone.</p>
+<p><code>rust-toolchain.toml</code> pins stable on the host's default target, which is MSVC on Windows. The machine's rustup default is the GNU toolchain, which cannot build iced here (no <code>dlltool</code>), so do not
+remove that file.</p>
+<p><code>.cargo/config.toml</code> builds the C runtime into <code>suika.exe</code> (<code>+crt-static</code>), so it needs no Visual C++ Redistributable and the installer carries none. Keep it, and do not set <code>RUSTFLAGS</code>, which would
+replace it. After a change to the build, check with <code>dumpbin /dependents target\release\suika.exe</code> that no <code>VCRUNTIME140.dll</code> or <code>api-ms-win-crt-*</code> import came back.</p>
+<h2 id="where-things-live">Where things live</h2>
+<ul>
+<li><code>scan.rs</code> walks folders and builds <code>tree::Entry</code>; <code>tree::Tree</code> flattens it into an arena with stable <code>NodeId</code>s. For a whole NTFS drive run as administrator, <code>mft.rs</code> builds the same <code>Entry</code> from the
+  file table (<code>scan::drive</code> picks); its byte parsing is pure and tested with synthetic records, and only <code>mft::win</code> touches the volume.</li>
+<li><code>spill.rs</code> turns each finished folder of a walk into short records, written out past a few kilobytes, and reads them back into a <code>Tree</code> through <code>tree::Builder</code>, counting hard links once on the way.</li>
+<li><code>tree.rs</code> keeps every name in one run of UTF-8 bytes (<code>Tree::names</code>), each node holding where its name starts and how long it is; read a name with <code>tree.name(id)</code>. Every node's children are likewise one run in one list (<code>Tree::kids</code>), read with <code>tree.children(id)</code>; a node is 48 bytes, which <code>a_node_takes_48_bytes</code> holds it to: <code>size</code> is by the map's measure and <code>other</code> by the other, swapped by <code>Tree::set_measure</code>, so read <code>listed()</code>, <code>disk()</code>, <code>files()</code> and <code>modified()</code> through their methods. <code>Tree::holder</code> finds the deepest folder on the map at a path.</li>
+<li><code>lists.rs</code> builds the Grew, Old, Empty and Endings lists, pure and tested. <code>app/table.rs</code> is the list view and its sorting.</li>
+<li><code>win/</code> declares every Windows call, a file per DLL (<code>kernel32.rs</code>, <code>user32.rs</code>, <code>gdi32.rs</code>, <code>dwmapi.rs</code>, <code>dxgi.rs</code>, <code>advapi32.rs</code>, <code>shell32.rs</code>, <code>ole32.rs</code>, <code>winhttp.rs</code>), with the structs and shared constants they take; <code>win/mod.rs</code> re-exports them and holds <code>Handle</code> and <code>wide</code>. Add a new call there, with a doc comment saying what it is for, and its safe wrapper in the module that uses it. <code>drives::volume</code> tells a drive's label, file system, kind and whether it is an SSD; <code>accent.rs</code> reads the Windows accent colour and whether apps should look light; <code>style::FONT_FILES</code> carries Inter (<code>assets/fonts</code>, OFL, its licence shipped beside the exe by the installer and the zip); <code>splash.rs</code> is the loading window, plain Windows calls on its own thread, up from the start of <code>main</code> until the main window's first frame (<code>Message::Drawn</code>), as the graphics card takes most of a second before iced can draw; <code>main::prefer_one_graphics_backend</code> asks wgpu for Direct3D 12 alone, which saves about 0.4 s of that, and leaves wgpu to take the discrete card where there is one; <code>gpu.rs</code> asks DXGI whether there is any graphics hardware, and the start screen says so when suika draws on the processor; <code>shell.rs</code> opens Explorer's Properties dialog, on the UI thread.</li>
+<li><code>usn.rs</code> reads the change journal; <code>watch.rs</code> watches the open folder with <code>ReadDirectoryChangesW</code>. Both feed <code>App::refresh_changed</code>, which scans again only the outermost changed folders, or returns <code>None</code> for a full scan.</li>
+<li><code>cli.rs</code> runs <code>--report</code> and <code>--compare</code> before any window opens; <code>report.rs</code> also draws the treemap SVG and compares two CSV reports.</li>
+<li><code>layout.rs</code> is pure: <code>squarify</code> and <code>tiles</code> take numbers and a rectangle and return rectangles. Keep iced out of it so it stays unit-testable.</li>
+<li><code>heatmap/</code> is two stacked canvases (<code>mod.rs</code>; input in <code>pointer.rs</code>, the zoom in <code>zoom.rs</code>, the tooltip in <code>tooltip.rs</code>): the tiles, cached in a <code>canvas::Cache</code>, and on top the hover, selection, drag rectangle and tooltip. They must stay separate canvases: the renderer draws all
+  text of a layer after its shapes, so a tooltip in the tiles' layer ends up under their labels. Anything that changes the tiles must go through <code>Map::invalidate()</code>, which bumps the generation and
+  clears the cache. While a zoom (<code>Map::zoom</code>, about 180 ms) lasts, the tiles are drawn uncached every frame from <code>window::frames()</code>; <code>App::motion</code> is off in tests so snapshots never catch one.</li>
+<li><code>app.rs</code> holds the messages, <code>App::update</code>, the open maps (<code>tabs</code>) and a rescan of a whole map (<code>renew</code>, on the scanning screen with the old map shelved, so two maps are never held at once), and hands update, start-screen and palette messages to <code>updates_update</code>, <code>start_update</code> and <code>commands_update</code>; <code>app/keys.rs</code> the keys and window events; <code>app/map.rs</code> the map's state and <code>map_update</code>; <code>app/map_view.rs</code> its bars and the tab strip; <code>app/panel.rs</code> the lists beside it and their CSV; <code>app/menu.rs</code> the right-click menu; <code>app/dialog.rs</code> the confirmation dialog for every <code>Action</code>; <code>app/actions.rs</code> moving, compressing, linking, Properties and Terminal; <code>app/commands.rs</code> the <code>Ctrl+K</code> palette; <code>app/start.rs</code> the start and
+  scanning screens; <code>app/preview.rs</code> the map a scan fills in a chunk at a time, from the folders <code>scan::walk</code> has finished (<code>Progress::finished_since</code>), drawn with the map's own layout and tiles, and its tiles moving onto the map when the scan is in (<code>Morph</code>); <code>app/updates.rs</code> the update strip; <code>app/changelog.rs</code> the What's new page, from the CHANGELOG.md carried in the exe. A new screen fades in (<code>App::fading</code>, off with <code>App::motion</code>).</li>
+<li><code>i18n.rs</code> holds the Indonesian for every line of the interface: write English in <code>t("…")</code> or <code>i18n::f("…", &amp;[…])</code> and add the line to its table, which a test checks against the source. Reports and the command line stay English. <code>trend.rs</code> forecasts when a drive fills. <code>app/snapshots.rs</code> (tests only) holds the snapshot renders and the UI tests.</li>
+<li><code>artifacts.rs</code> knows rebuildable folders by name and caches by the end of their path; <code>system.rs</code> what Windows keeps for itself; <code>dupes.rs</code> finds duplicates; <code>report.rs</code> builds the CSV and web page
+  reports, pure and tested.</li>
+<li><code>Tree::remove</code> re-sorts the ancestors' sibling lists; <code>layout.rs</code> relies on every child list being largest first.</li>
+<li><code>palette.rs</code> owns the map colours and thresholds, and the orange-and-blue steps behind <code>palette::SAFE</code>; the README's colour table mirrors its steps. <code>style.rs</code> owns everything else that has a colour, as functions that answer for the dark or light look (<code>style::LIGHT</code>); the map keeps its dark colours either way.</li>
+<li><code>store.rs</code> starts each file with <code>suika &lt;what&gt; &lt;FORMAT&gt;</code>; a file without the line is read as before, one from a newer version as empty. Bump <code>FORMAT</code> when a file's layout changes, and read the old one.</li>
+<li><code>bench.rs</code> (tests only) counts allocations to measure the tree's memory, and times the layout, search and a scan.</li>
+<li><code>icon.rs</code> holds the watermelon slice's geometry, laid out level and tilted by <code>place</code>; <code>logo.rs</code> draws the same slice with canvas shapes for the start screen. After changing the drawing, look at
+  every <code>.ico</code> size, the 16 to 24 pixel ones above all, not only the snapshot. <code>window_icon.rs</code> gives the running window the exe's icon resource (<code>1 ICON</code> from <code>build.rs</code>) at the display's sizes;
+  iced's own icon is only the fallback.</li>
+<li>
+<p>The README opens like the start screen, written out in a centred <code>&lt;div align="center"&gt;</code>: the slice, the name, <code>app::TAGLINE</code>, <code>app::MEANING</code> and the legend. <code>readme.rs</code> (tests only) draws the two
+  pictures, <code>assets/suika.svg</code> and <code>assets/legend.svg</code>, and checks the README's two lines; after changing the start screen's top, update the README and run
+  <code>cargo test write_readme_images -- --ignored</code>.</p>
+</li>
+<li>
+<p><code>site/</code> is the download site: <code>python scripts/build_site.py</code> (needs the <code>markdown</code> package) writes its pages there from <code>site/src/index.html</code> (the home page) and the repository's own files rendered as the docs tabs: README.md as Overview, CHANGELOG.md as Changelog and All releases, CLAUDE.md as Development, <code>packaging/README.md</code> as Packaging and LICENSE as Licence; the header and footer are in the script, and <code>site.css</code>, <code>site.js</code> and <code>img/</code> are kept by hand. Each screenshot in <code>img/</code> comes in a dark and a light version from the snapshot renders (<code>04-map</code>, <code>16-largest</code>, <code>09b-map-type</code>, <code>08e-confirm-delete</code> and <code>25-light-map</code>, <code>25k-light-largest</code>, <code>25i-light-type</code>, <code>25j-light-confirm-delete</code>), saved as WebP at 2560 px. It is served at https://kochan4php.github.io/suika/ from the <code>gh-pages</code> branch of the GitHub repo <code>kochan4php/suika</code>, which holds only this folder without <code>src/</code>. The home page reads the newest release from GitLab's API and carries the 0.7.1 links and SHA-256 as its fallback: after a release, update the version and hashes in <code>src/index.html</code>, build, and push the folder to that branch.</p>
+</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<p><code>std</code> test harness only. Layout, palette, tree and format are pure and tested directly. The scanner is tested on scratch folders under the temp directory, including a junction on Windows.</p>
+<p><code>app/snapshots.rs</code> drives <code>App::update</code> with messages and checks the state (keys, the menu, picking, settings kept on close), but nothing checks pixels. For a change to <code>app.rs</code>, <code>app/</code>, <code>heatmap.rs</code> or
+<code>style.rs</code>, render the snapshots and look at them, and for anything about input or the window, run the app on a real folder; say what you looked at. Never test the Recycle Bin or deleting for good on real data: scan a scratch folder made for the purpose.</p>
+<h2 id="done-means">Done means</h2>
+<p><code>cargo test</code>, <code>cargo clippy --all-targets -- -D warnings</code> and <code>cargo fmt --check</code> pass, and you say so plainly, naming any failure. <code>CHANGELOG.md</code> has an <code>[Unreleased]</code> entry for anything a user would
+notice, and a new key, button or flag is in the README in the same change.</p>
+<h2 id="commits">Commits</h2>
+<p>Messages follow <a href="https://www.conventionalcommits.org/">Conventional Commits</a>: <code>type(scope): summary</code>, imperative and lower case, no full stop, the first line under 72 characters. Types: <code>feat</code>, <code>fix</code>,
+<code>perf</code>, <code>refactor</code>, <code>style</code>, <code>test</code>, <code>docs</code>, <code>build</code>, <code>ci</code>, <code>chore</code>. The scope is the area touched, such as <code>scan</code>, <code>map</code>, <code>tree</code>, <code>recycle</code>, <code>ui</code>, <code>installer</code>; leave it out when the change spans
+several. Mark a breaking change with <code>!</code> after the type and a <code>BREAKING CHANGE:</code> footer. One logical change per commit; the body says why.</p></div></div></main>
+<footer>
+<div class="heat" aria-hidden="true"><i style="background:#f63538"></i><i style="background:#bf4045"></i><i style="background:#8b444e"></i><i style="background:#424655"></i><i style="background:#35764e"></i><i style="background:#2e9e50"></i><i style="background:#30cc5a"></i></div>
+<div class="wrap">
+  <div class="foot">
+    <div>
+      <a class="brand" href="index.html"><img src="favicon.svg" alt="">SUIKA</a>
+      <p data-t="f_tag">Find what eats your disk. Then end it for good.</p>
+      <p style="margin-top:10px" data-t="f_free">Free, open source, MIT licence.</p>
+    </div>
+    <div>
+      <h4 data-t="f_prod">Product</h4>
+      <ul>
+        <li><a href="index.html#what" data-t="nav_what">What it does</a></li>
+        <li><a href="index.html#safety" data-t="nav_safety">Safety</a></li>
+        <li><a href="index.html#download" data-t="nav_dl">Download</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-t="f_docs">Docs</h4>
+      <ul>
+        <li><a href="overview.html" data-t="tab_overview">Overview</a></li>
+        <li><a href="changelog.html" data-t="tab_changelog">Changelog</a></li>
+        <li><a href="releases.html" data-t="tab_releases">Releases</a></li>
+        <li><a href="license.html" data-t="tab_license">Licence</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-t="f_proj">Project</h4>
+      <ul>
+        <li><a href="development.html" data-t="tab_development">Development</a></li>
+        <li><a href="packaging.html" data-t="tab_packaging">Packaging</a></li>
+        <li><a href="https://gitlab.com/kochan4php/suika" data-t="f_src">Source code</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-t="f_req">Requirements</h4>
+      <ul>
+        <li><span data-t="f_r1">Windows 10 (1607+) and 11, 64-bit</span></li>
+        <li><span data-t="f_r2">Installs without administrator rights</span></li>
+        <li><span data-t="f_r3">No telemetry</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal"><span data-t="f_copy">© 2026 suika contributors · MIT licence</span><span data-t="f_r">Suika is Japanese for watermelon: green outside, red inside. 西瓜</span></div>
+</div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

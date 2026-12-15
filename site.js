@@ -1,7 +1,7 @@
 // Language, theme, reveal on scroll, and the newest release read from GitLab.
 const ID = {
-  nav_what: "Fungsinya", nav_safety: "Keamanan", nav_dl: "Unduh", nav_log: "Changelog",
-  h1a: "Temukan yang menggerogoti diskmu.", h1b: "Lalu habisi.",
+  nav_what: "Fungsinya", nav_safety: "Keamanan", nav_dl: "Unduh", nav_docs: "Dokumen",
+  h1a: "Temukan yang memakan diskmu.", h1b: "Lalu habisi sampai tuntas.",
   lede: "SUIKA menggambar setiap file dan folder sebagai kotak seukuran yang dipakainya: yang besar merah, yang kecil hijau. Lihat bebannya sekali pandang, lalu kirim ke Recycle Bin.",
   cta: "Unduh untuk Windows", cta2: "Lihat cara kerjanya",
   fine: "Gratis dan open source · Windows 10 dan 11 · tanpa hak administrator · tidak ada yang keluar dari PC-mu",
@@ -33,14 +33,14 @@ const ID = {
   d1p: "Terpasang untukmu sendiri, tanpa hak administrator. Menambah Start dan “Open in suika” ke menu Explorer.",
   d2h: "Portabel (zip)", d2p: "suika.exe, lisensi, dan README. Tidak ada yang dipasang.", dl: "Unduh",
   d_note: "Windows 10 (1607 atau lebih baru) dan 11, 64-bit. Build belum ditandatangani digital, jadi SmartScreen Windows bisa meminta konfirmasi. Windows on Arm dan sistem lain: bangun dari sumbernya.",
-  d_all: "Semua versi dan catatan rilis",
-  f_tag: "Temukan yang menggerogoti diskmu. Lalu habisi.", f_free: "Gratis, open source, lisensi MIT.",
-  f_prod: "Produk", f_proj: "Proyek", f_req: "Persyaratan",
-  f_log: "Changelog", f_lic: "Lisensi", f_src: "Kode sumber",
+  d_all: "Semua rilis dan catatan rilis",
+  f_tag: "Temukan yang memakan diskmu. Lalu habisi sampai tuntas.", f_free: "Gratis, open source, lisensi MIT.",
+  f_prod: "Produk", f_proj: "Proyek", f_req: "Persyaratan", f_docs: "Dokumen", f_src: "Kode sumber",
   f_r1: "Windows 10 (1607+) dan 11, 64-bit", f_r2: "Terpasang tanpa hak administrator", f_r3: "Tanpa telemetri",
   f_copy: "© 2026 kontributor suika · Lisensi MIT", f_r: "Suika itu semangka dalam bahasa Jepang: hijau di luar, merah di dalam.",
-  log_h: "Changelog", log_sub: "Semua versi, yang terbaru di atas. Catatan rilis ditulis dalam bahasa Inggris.",
-  lic_h: "Lisensi", lic_sub: "SUIKA bebas dipakai, disalin, dan diubah di bawah lisensi MIT.",
+  back: "← Kembali ke beranda", tab_overview: "Ringkasan", tab_changelog: "Changelog", tab_releases: "Rilis",
+  tab_development: "Pengembangan", tab_packaging: "Pengemasan", tab_license: "Lisensi",
+  latest: "TERBARU", notes: "Catatan rilis", rel_sub: "Semua versi SUIKA, yang terbaru di atas, dengan unduhannya.",
 };
 
 const root = document.documentElement;
@@ -68,8 +68,10 @@ document.getElementById("theme").onclick = () => {
 
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-}), { threshold: 0.12 });
+}), { threshold: 0.01 });
 document.querySelectorAll(".rv").forEach(e => io.observe(e));
+// Whatever is in view is shown even if the observer is slow to say so.
+setTimeout(() => document.querySelectorAll(".rv").forEach(e => { if (e.getBoundingClientRect().top < innerHeight) e.classList.add("in"); }), 600);
 
 // Release data from GitLab's API; the links written in the page are the fallback.
 const API = "https://gitlab.com/api/v4/projects/85922726/releases?per_page=100";
