@@ -43,7 +43,6 @@ nav{display:flex;align-items:center;gap:22px;height:64px}
 @media(max-width:820px){.links{display:none}.tools{margin-left:auto}}
 /* hero */
 .hero{padding:84px 0 30px;text-align:center}
-.kicker{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);padding:6px 14px;border-radius:99px}
 h1{font-size:clamp(40px,7vw,78px);line-height:1.03;letter-spacing:-.03em;margin:22px 0 20px;font-weight:800}
 h1 em{font-style:normal;background:linear-gradient(90deg,var(--green) 0%,#d6c93a 45%,var(--red) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lede{max-width:660px;margin:0 auto;color:var(--muted);font-size:18.5px}
@@ -62,7 +61,6 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--green) 0%,#d6c93a
 .legend span{font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:6px;color:#fff}
 /* sections */
 section{padding:84px 0 0}
-.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
 h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.02em;line-height:1.12;margin:10px 0 14px;font-weight:800}
 .sub{color:var(--muted);max-width:640px;font-size:17.5px}
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:38px}
@@ -120,14 +118,13 @@ footer .r{margin-left:auto}
 
 <main id="top">
 <div class="wrap hero">
-  <span class="kicker" data-t="kicker">FREE AND OPEN SOURCE · WINDOWS</span>
-  <h1><span data-t="h1a">See what fills your disk.</span><br><em data-t="h1b">Laid out like a market.</em></h1>
+  <h1 style="margin-top:0"><span data-t="h1a">See what fills your disk.</span><br><em data-t="h1b">Laid out like a market.</em></h1>
   <p class="lede" data-t="lede">SUIKA draws every file and folder as a box sized by what it takes up: big ones red, small ones green. Open the big ones, find what you no longer need, and send it to the Recycle Bin.</p>
   <div class="cta">
     <a class="btn main" id="cta" href="#download"><span data-t="cta">Download for Windows</span> · <span class="ver">v0.7.1</span></a>
     <a class="btn" href="#what" data-t="cta2">See how it works</a>
   </div>
-  <p class="fine" data-t="fine">Windows 10 and 11 · installs without administrator rights · nothing leaves your PC</p>
+  <p class="fine" data-t="fine">Free and open source · Windows 10 and 11 · no administrator rights · nothing leaves your PC</p>
   <div class="shot rv">
     <div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="img/map.webp" width="1600" height="1000" alt="SUIKA showing a folder as a heatmap of coloured boxes"></div>
     <div class="legend" aria-label="Colour steps">
@@ -137,7 +134,6 @@ footer .r{margin-left:auto}
 </div>
 
 <section id="what"><div class="wrap">
-  <p class="eyebrow" data-t="w_eye">What it does</p>
   <h2 data-t="w_h">Your disk, as one picture.</h2>
   <p class="sub" data-t="w_sub">No lists to dig through. The biggest things on your disk are the biggest boxes on screen, so you see where the space went in a glance.</p>
   <div class="bento">
@@ -151,7 +147,6 @@ footer .r{margin-left:auto}
 </div></section>
 
 <section id="safety"><div class="wrap">
-  <p class="eyebrow" data-t="s_eye">Safety</p>
   <h2 data-t="s_h">It asks before it removes anything.</h2>
   <p class="sub" data-t="s_sub">A disk tool that deletes should be the most careful program on your PC.</p>
   <div class="safe">
@@ -166,7 +161,6 @@ footer .r{margin-left:auto}
 </div></section>
 
 <section id="download"><div class="wrap">
-  <p class="eyebrow" data-t="d_eye">Download</p>
   <h2><span data-t="d_h">Get SUIKA</span> <span class="ver" style="color:var(--muted)">v0.7.1</span></h2>
   <p class="sub" data-t="d_sub">Every file is built from the tagged release and listed below with its SHA-256.</p>
   <div class="dl">
@@ -191,24 +185,24 @@ const T={
  en:{},
  id:{
   nav_what:"Fungsinya",nav_safety:"Keamanan",nav_dl:"Unduh",nav_rel:"Rilis",
-  kicker:"GRATIS DAN OPEN SOURCE · WINDOWS",h1a:"Lihat apa yang memenuhi diskmu.",h1b:"Disusun seperti pasar saham.",
+  h1a:"Lihat apa yang memenuhi diskmu.",h1b:"Disusun seperti pasar saham.",
   lede:"SUIKA menggambar setiap file dan folder sebagai kotak seukuran yang dipakainya: yang besar merah, yang kecil hijau. Buka yang besar, cari yang tak kamu butuhkan, lalu kirim ke Recycle Bin.",
-  cta:"Unduh untuk Windows",cta2:"Lihat cara kerjanya",fine:"Windows 10 dan 11 · terpasang tanpa hak administrator · tidak ada yang keluar dari PC-mu",
-  w_eye:"Fungsinya",w_h:"Disk-mu, jadi satu gambar.",w_sub:"Tidak perlu menggali daftar. Yang terbesar di disk adalah kotak terbesar di layar, jadi sekali lihat kamu tahu ke mana ruangnya pergi.",
+  cta:"Unduh untuk Windows",cta2:"Lihat cara kerjanya",fine:"Gratis dan open source · Windows 10 dan 11 · tanpa hak administrator · tidak ada yang keluar dari PC-mu",
+  w_h:"Disk-mu, jadi satu gambar.",w_sub:"Tidak perlu menggali daftar. Yang terbesar di disk adalah kotak terbesar di layar, jadi sekali lihat kamu tahu ke mana ruangnya pergi.",
   b1h:"Bersih-bersih dalam beberapa klik",b1p:"Daftar siap pakai mencari file terbesar, yang lama dan besar, folder kosong, salinan, cache, dan folder yang bisa dibuat ulang. Centang yang mau dibuang, atau Pilih semua.",
   b2h:"item dalam sekitar 180 MB",b2p:"Semua drive satu komputer, disimpan di file yang dibaca Windows sesuai kebutuhan, jadi SUIKA hemat memori.",
   b3h:"Terbuka di tempat terakhirmu",b3p:"Peta terakhir sebuah folder langsung terbuka. Sebagai administrator, drive dibaca dari tabel filenya dalam hitungan detik dan diperbarui dari change journal.",
   b4h:"Warnai sesukamu",b4p:"Menurut ukuran, porsi folder, jenis file, perubahan sejak pemindaian terakhir, atau usia. Ada warna oranye dan biru untuk mata buta warna.",
   b5h:"Rust asli, tanpa webview",b5p:"Dibuat dengan Rust dan iced, digambar di kartu grafis, dalam bahasa Inggris dan Indonesia, tema gelap dan terang. Lima dependensi, dan installer di bawah 5 MB.",
   b6h:"Cari, bandingkan, ekspor",b6p:"Cari menurut nama, akhiran atau ukuran, lihat yang membesar sejak pemindaian terakhir, temukan duplikat, dan simpan daftar sebagai spreadsheet atau peta sebagai halaman web.",
-  s_eye:"Keamanan",s_h:"Ia bertanya dulu sebelum menghapus apa pun.",s_sub:"Alat disk yang menghapus harus jadi program paling hati-hati di PC-mu.",
+  s_h:"Ia bertanya dulu sebelum menghapus apa pun.",s_sub:"Alat disk yang menghapus harus jadi program paling hati-hati di PC-mu.",
   s1h:"Recycle Bin dulu",s1p:"Delete memindahkan ke Recycle Bin setelah dialog yang mencantumkan setiap item, dan Ctrl+Z mengembalikannya.",
   s2h:"Hapus permanen itu merah",s2p:"Hanya Shift+Delete yang melewati Recycle Bin, lewat dialog merah yang bilang tidak bisa dibatalkan.",
   s3h:"Dicek ke disk",s3p:"Setiap item dicek sesaat sebelum dihapus. Kalau berubah sejak pemindaian, dibiarkan.",
   s4h:"Tak menyentuh Windows",s4p:"Folder di layar, seluruh drive, dan yang disimpan Windows untuk dirinya tidak bisa dihapus. Link dan junction tidak pernah diikuti.",
   s5h:"Tanpa telemetri",s5p:"Satu-satunya pemakaian jaringan adalah cek update sehari sekali, yang bisa kamu matikan. Tidak ada data tentangmu atau filemu yang dikirim.",
   s6h:"Tetap di foldernya sendiri",s6p:"Ia menulis hanya ke folder datanya sendiri, dan ke file yang kamu sebut saat mengekspor.",
-  d_eye:"Unduh",d_h:"Dapatkan SUIKA",d_sub:"Setiap file dibuat dari rilis bertag dan dicantumkan di bawah dengan SHA-256-nya.",rec:"DIREKOMENDASIKAN",
+  d_h:"Dapatkan SUIKA",d_sub:"Setiap file dibuat dari rilis bertag dan dicantumkan di bawah dengan SHA-256-nya.",rec:"DIREKOMENDASIKAN",
   d1p:"Terpasang untukmu sendiri, tanpa hak administrator. Menambah Start dan “Open in suika” ke menu Explorer.",
   d2h:"Portabel (zip)",d2p:"suika.exe, lisensi, dan README. Tidak ada yang dipasang.",dl:"Unduh",
   d_note:"Windows 10 (1607 atau lebih baru) dan 11, 64-bit. Build belum ditandatangani digital, jadi SmartScreen Windows bisa meminta konfirmasi. Windows on Arm dan sistem lain: bangun dari sumbernya.",d_all:"Semua versi dan catatan rilis",
