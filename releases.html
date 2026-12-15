@@ -1,88 +1,356 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>All releases · SUIKA</title>
+<title>Every version · SUIKA</title>
 <meta name="description" content="SUIKA is a free Windows app that draws your disk as a heatmap: big files red, small ones green. Find what you no longer need and move it to the Recycle Bin. Native Rust, nothing leaves your PC.">
 <meta name="theme-color" content="#14161a">
 <meta property="og:title" content="SUIKA: find what eats your disk, then end it for good">
 <meta property="og:description" content="Free Windows disk treemap in native Rust. Big files red, small ones green. Nothing leaves your PC.">
-<meta property="og:image" content="img/map-dark.webp">
+<meta property="og:image" content="img/app-dark-1240.webp">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Inter-Regular-latin.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="site.css">
-<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")</script>
+<script>try{var t=localStorage.getItem("suika-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}</script>
 </head>
 <body>
-<header><div class="wrap"><nav>
-  <a class="brand" href="index.html"><img src="favicon.svg" alt="">SUIKA</a>
-  <div class="links">
-    <a href="index.html#what" data-t="nav_what">What it does</a>
-    <a href="index.html#safety" data-t="nav_safety">Safety</a>
-    <a href="index.html#download" data-t="nav_dl">Download</a>
-    <a href="overview.html" data-t="nav_docs">Docs</a>
-    <a href="https://gitlab.com/kochan4php/suika">GitLab</a>
-  </div>
-  <div class="tools">
-    <button id="lang" aria-label="Language">ID</button>
-    <button id="theme" aria-label="Theme">◐</button>
-  </div>
-</nav></div></header>
-<main><div class="wrap wide"><a class="back" href="index.html" data-t="back">← Back to the home page</a><nav class="tabs" aria-label="Documentation"><a class="tab" href="overview.html" data-t="tab_overview">Overview</a><a class="tab" href="changelog.html" data-t="tab_changelog">Changelog</a><a class="tab on" href="releases.html" data-t="tab_releases">Releases</a><a class="tab" href="development.html" data-t="tab_development">Development</a><a class="tab" href="packaging.html" data-t="tab_packaging">Packaging</a><a class="tab" href="license.html" data-t="tab_license">Licence</a></nav><h1 class="doc">All releases</h1><p class="sub wide-sub" data-t="rel_sub">Every version of SUIKA, newest first, with its downloads.</p><div class="rels"><div class="rel rv"><div class="rv1"><a class="vn" href="changelog.html#v0.7.1">0.7.1</a><span class="badge" data-t="latest">LATEST</span><div class="date">2026-12-15</div></div><div class="sum">1 added · 2 changed · 1 fixed</div><div class="dls" data-v="0.7.1"></div><a class="notes-link" href="changelog.html#v0.7.1" data-t="notes">Release notes</a></div>
-<div class="rel rv"><div class="rv1"><a class="vn" href="changelog.html#v0.7.0">0.7.0</a><div class="date">2026-12-13</div></div><div class="sum">12 added · 19 changed · 3 fixed · 1 removed</div><div class="dls" data-v="0.7.0"></div><a class="notes-link" href="changelog.html#v0.7.0" data-t="notes">Release notes</a></div>
-<div class="rel rv"><div class="rv1"><a class="vn" href="changelog.html#v0.6.1">0.6.1</a><div class="date">2026-12-12</div></div><div class="sum">1 changed</div><div class="dls" data-v="0.6.1"></div><a class="notes-link" href="changelog.html#v0.6.1" data-t="notes">Release notes</a></div>
-<div class="rel rv"><div class="rv1"><a class="vn" href="changelog.html#v0.6.0">0.6.0</a><div class="date">2026-12-12</div></div><div class="sum">20 added · 2 changed · 1 fixed</div><div class="dls" data-v="0.6.0"></div><a class="notes-link" href="changelog.html#v0.6.0" data-t="notes">Release notes</a></div>
-<div class="rel rv"><div class="rv1"><a class="vn" href="changelog.html#v0.5.1">0.5.1</a><div class="date">2026-12-12</div></div><div class="sum">5 changed</div><div class="dls" data-v="0.5.1"></div><a class="notes-link" href="changelog.html#v0.5.1" data-t="notes">Release notes</a></div>
-<div class="rel rv"><div class="rv1"><a class="vn" href="changelog.html#v0.5.0">0.5.0</a><div class="date">2026-12-12</div></div><div class="sum">12 added · 4 changed · 6 fixed</div><div class="dls" data-v="0.5.0"></div><a class="notes-link" href="changelog.html#v0.5.0" data-t="notes">Release notes</a></div>
-<div class="rel rv"><div class="rv1"><a class="vn" href="changelog.html#v0.4.0">0.4.0</a><div class="date">2026-12-12</div></div><div class="sum">12 added · 6 changed · 1 fixed</div><div class="dls" data-v="0.4.0"></div><a class="notes-link" href="changelog.html#v0.4.0" data-t="notes">Release notes</a></div>
-<div class="rel rv"><div class="rv1"><a class="vn" href="changelog.html#v0.3.0">0.3.0</a><div class="date">2026-12-12</div></div><div class="sum">3 added · 1 changed</div><div class="dls" data-v="0.3.0"></div><a class="notes-link" href="changelog.html#v0.3.0" data-t="notes">Release notes</a></div>
-<div class="rel rv"><div class="rv1"><a class="vn" href="changelog.html#v0.2.0">0.2.0</a><div class="date">2026-12-11</div></div><div class="sum">17 added · 6 changed · 2 fixed</div><div class="dls" data-v="0.2.0"></div><a class="notes-link" href="changelog.html#v0.2.0" data-t="notes">Release notes</a></div>
-<div class="rel rv"><div class="rv1"><a class="vn" href="changelog.html#v0.1.0">0.1.0</a><div class="date">2026-12-11</div></div><div class="sum">19 added</div><div class="dls" data-v="0.1.0"></div><a class="notes-link" href="changelog.html#v0.1.0" data-t="notes">Release notes</a></div></div></div></main>
-<footer>
-<div class="heat" aria-hidden="true"><i style="background:#f63538"></i><i style="background:#bf4045"></i><i style="background:#8b444e"></i><i style="background:#424655"></i><i style="background:#35764e"></i><i style="background:#2e9e50"></i><i style="background:#30cc5a"></i></div>
-<div class="wrap">
-  <div class="foot">
-    <div>
-      <a class="brand" href="index.html"><img src="favicon.svg" alt="">SUIKA</a>
-      <p data-t="f_tag">Find what eats your disk. Then end it for good.</p>
-      <p style="margin-top:10px" data-t="f_free">Free, open source, MIT licence.</p>
-    </div>
-    <div>
-      <h4 data-t="f_prod">Product</h4>
-      <ul>
-        <li><a href="index.html#what" data-t="nav_what">What it does</a></li>
-        <li><a href="index.html#safety" data-t="nav_safety">Safety</a></li>
-        <li><a href="index.html#download" data-t="nav_dl">Download</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 data-t="f_docs">Docs</h4>
-      <ul>
-        <li><a href="overview.html" data-t="tab_overview">Overview</a></li>
-        <li><a href="changelog.html" data-t="tab_changelog">Changelog</a></li>
-        <li><a href="releases.html" data-t="tab_releases">Releases</a></li>
-        <li><a href="license.html" data-t="tab_license">Licence</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 data-t="f_proj">Project</h4>
-      <ul>
-        <li><a href="development.html" data-t="tab_development">Development</a></li>
-        <li><a href="packaging.html" data-t="tab_packaging">Packaging</a></li>
-        <li><a href="https://gitlab.com/kochan4php/suika" data-t="f_src">Source code</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 data-t="f_req">Requirements</h4>
-      <ul>
-        <li><span data-t="f_r1">Windows 10 (1607+) and 11, 64-bit</span></li>
-        <li><span data-t="f_r2">Installs without administrator rights</span></li>
-        <li><span data-t="f_r3">No telemetry</span></li>
-      </ul>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="SUIKA"><img src="favicon.svg" alt="" width="32" height="32"><span>SUIKA</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html#what" data-i18n="nav_what">What it does</a>
+      <a href="index.html#safe" data-i18n="nav_safe">Safety</a>
+      <a href="index.html#download" data-i18n="nav_download">Download</a>
+      <a href="releases.html" data-i18n="nav_rel">Releases</a>
+      <a href="https://gitlab.com/kochan4php/suika" rel="noopener">GitLab</a>
+    </nav>
+    <div class="tools">
+      <button class="chip" id="lang" type="button" aria-label="Language">ID</button>
+      <button class="chip" id="theme" type="button" aria-label="Theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     </div>
   </div>
-  <div class="legal"><span data-t="f_copy">© 2026 suika contributors · MIT licence</span><span data-t="f_r">Suika is Japanese for watermelon: green outside, red inside. 西瓜</span></div>
-</div>
+</header>
+<main id="main"><section class="wrap page-head"><p class="crumb"><a href="index.html" data-i18n="crumb">Back to the home page</a></p><h1 data-i18n="all_h">Every version</h1><p class="lede" data-i18n="all_lede">All releases of SUIKA, newest first, with their notes and downloads.</p></section><section class="wrap" id="archive"><article class="rel" id="v0.7.1" data-v="0.7.1"><header><h2>0.7.1</h2><span class="badge" data-i18n="latest">Latest</span><time>2026-12-15</time></header><details><summary data-i18n="notes">Release notes</summary><div class="notes"><h3 id="added">Added</h3>
+<ul>
+<li><strong>Select all</strong> at the top of each list in Clean up ticks every item that may go in one click, and unticks them again; a copy that would be the last of its file stays unticked.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>A map opened from its last scan no longer has to be reloaded before something goes to the Recycle Bin or is deleted with <code>Shift+Delete</code>, which waited on a rescan that can take minutes. Each item is checked against the disk just before it goes: a file must still be the size the map shows, and a folder is measured again and must come to the size shown, or it is refused and asks for a reload. Moving, compressing and linking still wait for a reload.</li>
+<li>The scrollbars are slim and quiet: a rounded thumb with no track, brighter under the pointer, in place of the thick grey bar.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>A drive card no longer cuts off its name or a badge in a longer language, such as Indonesian's "Semua drive": the share used sits after the bar, and a badge that does not fit is left out whole rather than cut mid-word.</li>
+</ul></div></details><div class="files"><div class="skel"></div></div></article>
+<article class="rel" id="v0.7.0" data-v="0.7.0"><header><h2>0.7.0</h2><time>2026-12-13</time></header><details><summary data-i18n="notes">Release notes</summary><div class="notes"><h3 id="added">Added</h3>
+<ul>
+<li><strong>Settings</strong> and <strong>Home</strong> at the top of the map: the look, tiles, labels and language open in a card over the map, and Home goes back to the start screen.</li>
+<li>A <strong>What's new</strong> page on the start screen with the changes of the latest versions: each version under its own mark, the one you run marked as such, each kind of change in its colour with how many there are, and what the changelog sets in bold in bold.</li>
+<li>Switching between Listed and On disk measures the map on a thread of its own, with a moving bar meanwhile, so the window never freezes.</li>
+<li>The start screen says when there is no graphics card and suika draws on the processor, which is slower. suika takes a discrete card (NVIDIA, AMD or Intel) where there is one, else the one in the processor.</li>
+<li>A working card with a moving bar dims the window when moving to the Recycle Bin, Undo, saving a report or comparing takes more than a moment, so suika never looks stuck.</li>
+<li>A small loading window with the slice shows the moment suika starts, until the main window is ready.</li>
+<li>A first scan fills in a map as it goes, drawn as the map itself is: every tenth of the way, and every second at least, folders grow into place, each counting what has finished inside it, while a tile for what is still being scanned shrinks. Once every folder is listed the whole map shows at once while it is laid out, and its tiles then glide onto the map as the bars around it fade in.</li>
+<li>A first scan of a whole drive no longer peaks near 1 GB: the scan went through memory rather than disk when suika's data folder did not exist yet. Telling hard links apart takes about 70 MB less at the end of a scan.</li>
+<li>A map takes about a quarter less memory: each item holds 64 bytes rather than 96, its list of children kept with every other in one list. A drive of 1.76 million files now peaks at 440 MB rather than 530 MB while scanned, and holds 420 MB rather than 470 MB once open.</li>
+<li>A scan writes each folder it finishes to a file in the data folder as it goes, rather than holding everything it found until the end. Scanning every drive, 4.7 million items, now holds about 300 MB while it runs rather than climbing to 850 MB, and peaks at 640 MB rather than 910 MB as its map is made: what the walk let go of goes back to Windows before the map takes its place, and a file's id takes 8 bytes rather than 16 while hard links are told apart.</li>
+<li>A map takes another sixth less memory: each item holds 48 bytes rather than 64, and how the map compares with an earlier scan is kept only for what changed. The map of every drive, 4.7 million items, holds 435 MB rather than 585 MB with its lists and changes.</li>
+<li>A large map's items, names and folder contents live in a file in suika's data folder that Windows reads in as the map needs it and can let go of when memory is short, rather than in suika's own memory; the file is deleted when suika closes. The map of every drive, 4.7 million items, now holds 180 MB rather than 560 MB once open and peaks at 350 MB rather than 660 MB while scanned; a drive of 1.76 million files holds 190 MB rather than 360 MB, and opens from its last map at 160 MB rather than 330 MB.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>A folder or drive scanned before, every drive at once too, opens from its last map and stays that way until <strong>Reload</strong> in the bottom bar. Before, a map past 256 MB was never kept, so every drive was scanned again each time, and any other ran a fresh scan behind it.</li>
+<li>Rescanning everything, with Reload, F5 at the top or Shift+F5, goes to the scanning screen as a first scan does, and Cancel goes back to the map. The map waits on disk meanwhile, so a rescan of every drive no longer holds two maps at once, nearly 1 GB.</li>
+<li>Run as administrator, a whole NTFS drive's last map opens up to date: the change journal tells which folders changed since it was made, only those are scanned again, and it needs no Reload. When the journal cannot tell, the map waits for Reload as before.</li>
+<li>The icon stands on a rounded cream tile, as Windows 11's own apps do, so the slice reads on a dark taskbar and a light one alike; the README's slice is the same.</li>
+<li>Going from one map to another, as from every drive to one drive and back, no longer holds both at once: the next map waits until the one put aside is written out, so the peak is that of the bigger map, 600 MB rather than 820 MB for every drive.</li>
+<li>Opening a drive or folder shows its top rather than the folder it was last left on, which looked like the wrong place.</li>
+<li>Maps open in other tabs no longer hold their tree in memory: it is kept on disk and read back, behind a moving bar, when the map is shown again, so going from drive to drive no longer piles up hundreds of megabytes per map.</li>
+<li>Scanning a whole drive peaks about 200 MB lower: the map kept for next time is written straight to disk rather than built in memory first.</li>
+<li>A map of a whole drive takes about a third less memory, 350 MB rather than 490 MB for 2.7 million items: the tree is made exactly the size it needs, and the list of largest files no longer keeps room for every file.</li>
+<li>Going back to a map in another tab no longer holds its whole file in memory while reading it, about 240 MB less for a drive, and suika uses Windows' segment heap, which keeps about 50 MB less once a drive's map is open.</li>
+<li>Rescanning a whole drive peaks about 280 MB lower, under 1 GB for 2.7 million items: the scan is written out and let go before its map is read back, so the two are never in memory at once, and the memory let go is handed back to Windows.</li>
+<li>The interface is set in Inter, carried in suika.exe, so it looks the same on every PC.</li>
+<li>The name reads <strong>SUIKA</strong> on the start screen, the loading window, the README and the Start menu and desktop shortcuts.</li>
+<li>A new screen fades in instead of snapping into place.</li>
+<li>The drive cards on the start screen stand the same height whether a drive has badges or not.</li>
+<li>The start screen's top sits on a wash from the rind's green to the flesh's red; its blocks lift on soft shadows, and a drive card lights up green under the pointer.</li>
+<li>The list shows each row's share of the folder as a bar under its size, so sizes compare at a glance.</li>
+<li>The scanning screen shows the slice, and a bar of how far the scan has come when suika knows roughly how much there is.</li>
+<li>suika opens about 0.4 s sooner: it readies only Direct3D 12 instead of every graphics backend. Setting <code>WGPU_BACKEND</code> still picks another.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>The installer tells Windows the icon changed, so a new version's icon shows on the taskbar without waiting for Windows to rebuild its icon cache.</li>
+<li>Closing suika while it was minimized no longer forgets where its window was.</li>
+<li>Leaving a scan for the start screen or another map, from the command palette or with Ctrl+Tab, stops it. It went on behind, walking every drive again beside the next scan and making a map nobody saw, which took minutes and nearly 1 GB.</li>
+</ul>
+<h3 id="removed">Removed</h3>
+<ul>
+<li>The small map of the whole scan in the corner of the map. The path above the map and Backspace already say where the folder on screen is and go back up, and the small map drew every tile of the scan again with each frame.</li>
+</ul></div></details><div class="files"><div class="skel"></div></div></article>
+<article class="rel" id="v0.6.1" data-v="0.6.1"><header><h2>0.6.1</h2><time>2026-12-12</time></header><details><summary data-i18n="notes">Release notes</summary><div class="notes"><h3 id="changed">Changed</h3>
+<ul>
+<li>The icon is the watermelon slice on its own, without the dark square behind it, and a little larger.</li>
+</ul></div></details><div class="files"><div class="skel"></div></div></article>
+<article class="rel" id="v0.6.0" data-v="0.6.0"><header><h2>0.6.0</h2><time>2026-12-12</time></header><details><summary data-i18n="notes">Release notes</summary><div class="notes"><h3 id="added">Added</h3>
+<ul>
+<li>A folder scanned before opens at once from its last map while a fresh scan runs behind it; <code>F5</code> at the top and <code>Shift+F5</code> also rescan behind the map, which stays usable.</li>
+<li>Maps stay open when you open another: tabs above the map, <strong>Open maps</strong> on the start screen, <code>Ctrl+Tab</code> to go round them and <code>Ctrl+W</code> to close one. Each map opens on the folder and colours it was left with.</li>
+<li>Drive cards show the drive's name, file system, SSD or hard disk, <strong>Almost full</strong> under a tenth free, and about when the drive will be full at the rate it filled; removable and network drives are a group of their own.</li>
+<li><strong>Since the scan before</strong> on the start screen lists the folders that grew most between a folder's last two scans.</li>
+<li>Scanning shows how far it is and about how long is left.</li>
+<li>Names to leave out of every scan wherever they are, such as <code>*.tmp</code>, typed on the start screen.</li>
+<li>The mouse's forward button goes forward, middle-click shows an item in Explorer, and a touchpad pinch zooms in and out like the wheel.</li>
+<li><strong>Tiles</strong> (flat, soft, cushion), <strong>Labels</strong> (small, medium, large) and <strong>Sizes on the tiles</strong> on the start screen.</li>
+<li>A small map of the whole scan in the corner shows where the folder on screen is, and goes elsewhere with a click.</li>
+<li>Three more lists beside the map: <strong>Details</strong> (size over the scans kept, bytes by kind and by age, and which earlier scan <strong>Change</strong> compares with), <strong>Found</strong> (what the search finds) and <strong>Moved</strong> (every move to the Recycle Bin from this map, each with <strong>Put back</strong>, not only the last).</li>
+<li><strong>Save</strong> keeps any list beside the map as a spreadsheet.</li>
+<li><strong>Properties</strong> (<code>Alt+Enter</code>) and <strong>Open in Terminal</strong> on an item's menu.</li>
+<li><strong>Move to another folder…</strong>: renamed on the same drive; on another, copied, checked file by file, and only then the original to the Recycle Bin.</li>
+<li><strong>Compress (NTFS)</strong> compresses an item with Windows' <code>compact.exe</code> and says what it saved.</li>
+<li><strong>Link</strong> in <strong>Copies</strong> makes the copies of a file hard links to one, each checked byte for byte again first.</li>
+<li><code>Ctrl+K</code> opens a command palette with every command and the map's folders by name.</li>
+<li>The start screen works from the keyboard: <code>Tab</code> and the arrows go from card to card, <code>Enter</code> opens one.</li>
+<li><strong>Buttons in the Windows accent colour</strong> and <strong>Language</strong>: English or Bahasa Indonesia.</li>
+<li><code>--report</code> writes JSON when the file ends in <code>.json</code>: the same items as the CSV report, for scripts.</li>
+<li><code>--top &lt;count&gt; &lt;folder&gt;</code> prints the largest files and folders in a folder, without a window and without writing anything.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>suika keeps the last six records of each folder's full scans and up to 24 readings of each drive, for <strong>Compare with</strong>, the size over time and the drive forecast.</li>
+<li>The web page report breaks the folder down by kind of file, lists big files not written for a year and empty folders and files, and shows the folders that grew and shrank most since the last full scan of the folder.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Tiles for tiny items beside huge ones no longer land outside the map, which could not be seen but could give infinite coordinates.</li>
+</ul></div></details><div class="files"><div class="skel"></div></div></article>
+<article class="rel" id="v0.5.1" data-v="0.5.1"><header><h2>0.5.1</h2><time>2026-12-12</time></header><details><summary data-i18n="notes">Release notes</summary><div class="notes"><p>A new start screen.</p>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>The start screen uses the window's width: what to scan on the left, how it works and the settings on the right, one column in a narrow window. In a maximised or ultrawide window it keeps a comfortable width in the middle.</li>
+<li>Each drive is a card with how full it is, its free space and when it was last scanned. One drive is a single line across; with three or more, <strong>All drives</strong> sits above them and the drives fill even rows.</li>
+<li>The usual folders and <strong>Choose a folder…</strong> are cards that show each folder's path.</li>
+<li>The colours of the map are shown as a small map beside the name, next to <strong>Colour the map by</strong>, and the slice is larger.</li>
+<li>An error opening a folder or drive shows under the name rather than at the bottom of the screen.</li>
+</ul></div></details><div class="files"><div class="skel"></div></div></article>
+<article class="rel" id="v0.5.0" data-v="0.5.0"><header><h2>0.5.0</h2><time>2026-12-12</time></header><details><summary data-i18n="notes">Release notes</summary><div class="notes"><p>Four more lists to clean up with, a table view, a light look and colours for red-green colour blindness, searches to keep, folders to pin or leave out, and a rescan of only what changed. Reports can be made and compared from the command line.</p>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>Clean up</strong> has four more lists: <strong>Grew</strong> (what grew most since the last scan), <strong>Old</strong> (files of 100 MB or more unchanged for a year), <strong>Empty</strong> (empty folders and zero-byte files) and <strong>Endings</strong> (space by file ending).</li>
+<li><code>Ctrl+L</code> or <strong>List</strong> shows the folder on screen as a table, sorted by name, size, files or date either way.</li>
+<li>The mouse wheel opens the folder under the pointer, or goes back up.</li>
+<li>Find takes <code>type:video</code>, <code>ext:iso</code>, <code>path:Downloads</code> and <code>name:"two words"</code>; <strong>Keep</strong> saves a search as a chip under the search box.</li>
+<li><strong>Look</strong> on the start screen: dark, light, or as Windows is set; and orange and blue in place of red and green for the map's colours.</li>
+<li>Folders can be pinned to the top of the start screen, which also shows how much the Recycle Bin holds, with a button to open it.</li>
+<li><strong>Leave out of scans</strong> on a folder's menu skips it in every scan; the start screen lists those folders to scan again.</li>
+<li>While a folder's map is open, suika watches it for changes, and <code>F5</code> at the top scans again only the folders that changed; run as administrator on a whole NTFS drive, the drive's change journal tells.</li>
+<li><strong>Storage settings</strong> on what Windows keeps for itself opens Windows' own Storage settings, with Disk Cleanup and Storage Sense.</li>
+<li><code>suika --report out.csv C:\folder</code> (or <code>out.html</code>) writes a report without opening a window; <code>suika --compare before.csv after.csv</code> lists what changed between two.</li>
+<li>The web page report shows the folder as a map.</li>
+<li>Releases can carry an installer and portable zip for Windows on Arm, and builds can be code-signed.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>A network share that does not answer is given up on after 15 seconds rather than holding the scan.</li>
+<li>The "…" in a long path in the top bar goes up to the folders it hides.</li>
+<li>suika's files in its data folder name their format, so a later version can read older ones.</li>
+<li>The map holds every name in one block of memory: about a sixth less memory for a large scan.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>A long path no longer pushes the folder's size out of the top bar.</li>
+<li>Duplicates moved to the Recycle Bin and put back with Undo come back to the <strong>Copies</strong> list.</li>
+<li><code>Ctrl</code>+click and dragging a rectangle could pick every copy of a file; one copy now always stays.</li>
+<li><code>Esc</code> after lighting one kind of file put back the colours by type rather than those chosen before.</li>
+<li>A rectangle dragged a few pixels short of a box's edge now picks it.</li>
+<li>The installer no longer lets a second copy in another folder take over the first copy's Start menu entry and Explorer menu.</li>
+</ul></div></details><div class="files"><div class="skel"></div></div></article>
+<article class="rel" id="v0.4.0" data-v="0.4.0"><header><h2>0.4.0</h2><time>2026-12-12</time></header><details><summary data-i18n="notes">Release notes</summary><div class="notes"><p><strong>Clean up</strong> lists caches, the largest files and duplicates beside rebuildable folders; right-click opens a menu, a dragged rectangle picks several items, the map zooms in and out, and suika remembers the window and its switches. The folder on screen can be exported as CSV or a web page.</p>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>Clean up</strong> in the top bar opens four lists: rebuildable folders, caches, the 100 largest files in the scan, and duplicates.</li>
+<li><strong>Caches</strong> lists what browsers and developer tools keep in your profile (Chrome and Edge caches, pip, Yarn, pnpm, Cargo, NuGet, crash dumps, <code>Temp</code>), each with the official way to clear it.</li>
+<li><strong>Find duplicates</strong> compares files of 1 MB or more byte for byte, in the background, and never lets every copy of a file be ticked.</li>
+<li>Hovering over <code>pagefile.sys</code>, <code>hiberfil.sys</code>, <code>WinSxS</code>, <code>Windows.old</code> and the like says what each is and how Windows makes it smaller.</li>
+<li>A strip under the top bar shows what kinds of file fill the folder on screen; clicking a kind lights up only those files.</li>
+<li>Find takes filters for files: <code>size&gt;1GB</code>, <code>size&lt;10MB</code>, <code>age&gt;1y</code>, <code>age&lt;30d</code>, alone or with a name.</li>
+<li>Right-click opens a menu: Open, Show in Explorer, Copy path, Find similar files, Move to Recycle Bin.</li>
+<li>Dragging a rectangle on the map picks everything inside it; with <code>Ctrl</code> it adds to what is picked.</li>
+<li><code>Alt+←</code> and <code>Alt+→</code> step back and forward through the folders shown, <code>Home</code> goes to the top and <code>/</code> opens Find.</li>
+<li><strong>Export</strong> saves the folder on screen as a CSV spreadsheet or a web page report, to a file you name.</li>
+<li>Each drive card says when the drive was last scanned whole and how much its use changed since.</li>
+<li>Each release also has <code>suika-&lt;version&gt;-portable.zip</code>, which runs from any folder without installing, and manifests for winget and Scoop are in <code>packaging/</code>.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Right-click opens the menu rather than going up a level; <code>Backspace</code> and the mouse's back button still go up.</li>
+<li>Opening and leaving a folder zooms, and boxes are shaded like cushions so neighbours of one colour stand apart.</li>
+<li>suika opens at the size and place it was closed at, maximized if it was, with the same colours and sizes.</li>
+<li><code>pagefile.sys</code>, <code>hiberfil.sys</code>, <code>swapfile.sys</code>, <code>WinSxS</code>, <code>Windows.old</code>, <code>$Recycle.Bin</code> and <code>System Volume Information</code> can no longer be moved to the Recycle Bin.</li>
+<li>The start screen reads its drives, folders and recent scans off the UI thread, so a slow drive never holds up the window.</li>
+<li>Records of scans of folders no longer in the recent list are deleted after 90 days.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>One <code>Esc</code> closes Find while its field has the focus; it took two.</li>
+</ul></div></details><div class="files"><div class="skel"></div></div></article>
+<article class="rel" id="v0.3.0" data-v="0.3.0"><header><h2>0.3.0</h2><time>2026-12-12</time></header><details><summary data-i18n="notes">Release notes</summary><div class="notes"><p>The start screen offers the usual folders by name, shows what each recent folder weighed at its last scan, picks the map's colours before a scan and lists the keys that work the map; every drive card
+is the same size.</p>
+<h3 id="added">Added</h3>
+<ul>
+<li>The start screen offers <strong>Downloads</strong>, <strong>Desktop</strong>, <strong>Documents</strong> and <strong>AppData</strong> beside the home folder, wherever Windows keeps them, OneDrive included.</li>
+<li><strong>Recent</strong> on the start screen lists each folder with its path, its size at the last full scan and how long ago that was.</li>
+<li><strong>Colour by</strong> on the start screen picks the map's colours before a scan, and a short guide lists the keys that work the map.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>The drive buttons on the start screen are all the same size, and <strong>All drives</strong> shows how full the local disks are together.</li>
+</ul></div></details><div class="files"><div class="skel"></div></div></article>
+<article class="rel" id="v0.2.0" data-v="0.2.0"><header><h2>0.2.0</h2><time>2026-12-11</time></header><details><summary data-i18n="notes">Release notes</summary><div class="notes"><p>suika reads a whole NTFS drive from its file table, colours the map by type, change since the last scan and age, removes several items at once or for good, opens from Explorer's menu, and keeps itself
+up to date.</p>
+<h3 id="added">Added</h3>
+<h4 id="scanning">Scanning</h4>
+<ul>
+<li>Run as administrator, suika reads a whole NTFS drive straight from its master file table, in seconds rather than minutes, and counts folders a walk cannot open. <strong>Restart as administrator</strong> on the
+  start screen starts it that way. Folders, other file systems and runs without administrator rights are walked as before.</li>
+</ul>
+<h4 id="the-map">The map</h4>
+<ul>
+<li><strong>Colour: Type</strong> gives video, audio, images, archives, apps, code, documents and rebuildable folders a hue each; a folder takes the kind that fills most of it.</li>
+<li><strong>Colour: Change</strong> colours the map like a day on a stock heatmap: what grew since the last full scan of the same folder is red, what shrank green, and each tile shows its change, such as <code>+1.5 GB</code>.
+  suika keeps a compact record of each full scan in <code>%LOCALAPPDATA%\suika\history</code> to compare with.</li>
+<li><strong>Colour: Age</strong> colours the map by how long since each item last changed, red for untouched for two years or more to green for changed today; a folder is as old as its newest file, and each tile
+  shows how long ago, such as <code>8 months ago</code>. The tooltip gives that time in every colour.</li>
+<li><strong>Listed | On disk</strong> in the bottom bar draws the map with the space files really take: compressed and sparse files at what they hold, OneDrive files kept in the cloud at nothing, and a file with
+  several hard links, such as a pnpm store's, once. The tooltip gives the other size.</li>
+</ul>
+<h4 id="finding-your-way">Finding your way</h4>
+<ul>
+<li><strong>Find</strong> (<code>Ctrl+F</code>) searches the whole scan by name, or by ending with <code>*.mp4</code>: matches and the folders leading to them stay bright while the rest dims, and <code>Enter</code> or <code>F3</code> steps through them,
+  largest first.</li>
+<li><strong>Rebuildable</strong> in the top bar totals the scan's <code>node_modules</code>, <code>target</code>, <code>.next</code> and other rebuildable folders and lists them beside the map, largest first; a click finds one on the map, selected.</li>
+<li><strong>Arrow keys</strong> move the selection to the item alongside in the same folder, so the map can be worked from the keyboard with <code>Enter</code>, <code>Backspace</code> and <code>Delete</code>.</li>
+</ul>
+<h4 id="removing-items">Removing items</h4>
+<ul>
+<li>Several items go to the Recycle Bin at once: <code>Ctrl</code>+click picks them on the map, and checkboxes in the list of rebuildable folders pick them from anywhere in the scan. One dialog lists them all with
+  their total.</li>
+<li><strong>Undo</strong> (<code>Ctrl+Z</code>) puts back what was last moved to the Recycle Bin, one item or several, where it was and on the map without a rescan.</li>
+<li><code>Shift+Delete</code> deletes the selection, or every picked item, for good, skipping the Recycle Bin, after a red dialog that says it cannot be undone. Each item is checked against the scan first, a
+  junction inside a folder is removed without following it, and a folder deleted only in part is scanned again.</li>
+</ul>
+<h4 id="start-screen">Start screen</h4>
+<ul>
+<li>Each local drive shows how much of it is free, with a bar that turns from green to red as the drive fills.</li>
+<li><strong>Recent</strong> lists the last folders scanned, kept in <code>%LOCALAPPDATA%\suika</code>.</li>
+</ul>
+<h4 id="installing-and-updating">Installing and updating</h4>
+<ul>
+<li><strong>Open in suika</strong> in Explorer's menu for a folder, the inside of a folder and a drive scans it straight away; on Windows 11 it is under <strong>Show more options</strong>. The installer adds it for the current
+  user, and the uninstaller takes it away again.</li>
+<li>Updates: once a day at most suika asks GitLab's releases API whether a newer release is out, and a green strip at the top of the window says so, with <strong>What's new</strong>. <strong>Update and restart</strong> downloads
+  the installer and runs it over an installed copy, which then starts again; a copy built from source offers <strong>Download</strong>, which opens the release page. This is the only time suika uses the network,
+  and it sends nothing about you or your files. <strong>Check for a new version once a day</strong> on the start screen turns it off.</li>
+</ul>
+<h4 id="development">Development</h4>
+<ul>
+<li>GitLab CI checks formatting, lints and tests on Windows for every push, and a version tag builds the installer and publishes a release with it and the version's notes from this changelog.</li>
+<li>The README is short and opens like the start screen, and says how to build suika and its installer from source.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>On Windows the scan reads each folder in batches with <code>GetFileInformationByHandleEx</code>, which returns every file's two sizes and id with the listing; FAT drives and other file systems that cannot
+  answer that way are read as before.</li>
+<li><strong>Rescan</strong> (<code>F5</code>) scans only the folder on screen again and updates it in place, saying how much it grew or shrank; <code>Shift+F5</code>, or Rescan at the top, scans everything again. Cancelling a rescan
+  leaves the map as it was.</li>
+<li>The colour switch's choices are <strong>Size</strong>, <strong>Share</strong>, <strong>Type</strong>, <strong>Change</strong> and <strong>Age</strong>; Size and Share were called Absolute and Relative.</li>
+<li>The start screen scrolls in a short window instead of being cut off.</li>
+<li>The icon is now a slice of watermelon, which is what suika (西瓜) means in Japanese, lying diagonally: its flesh is a small treemap in the map's reds and its rind the map's greens. The start screen
+  and the top of the README show the slice and what the name means. The icon file holds every size Windows 11 draws an app icon at, from 16 to 256 pixels, so it is never scaled; the smallest sizes
+  show a plainer slice that stays crisp.</li>
+<li>The window's icons in the title bar, the taskbar and Alt+Tab are taken from that file at exactly the size the display's scale calls for, and again when the window moves to a display with another
+  scale.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>suika no longer needs the Visual C++ Redistributable: the C runtime is built into <code>suika.exe</code>, so it also starts on a freshly installed Windows, where it used to stop with <code>VCRUNTIME140.dll</code>
+  missing.</li>
+<li>A drive given on the command line in quotes, as <code>suika "D:\"</code>, opens that drive; Windows used to hand it over as <code>D:"</code>, which could not be scanned.</li>
+</ul></div></details><div class="files"><div class="skel"></div></div></article>
+<article class="rel" id="v0.1.0" data-v="0.1.0"><header><h2>0.1.0</h2><time>2026-12-11</time></header><details><summary data-i18n="notes">Release notes</summary><div class="notes"><p>The first release of suika as a desktop disk treemap, written in Rust with iced. It shares only its name with the earlier suika MCP server (Node.js, 0.2.0), whose code is no longer in this repository.</p>
+<h3 id="added">Added</h3>
+<h4 id="scanning">Scanning</h4>
+<ul>
+<li>Scan a drive, <strong>All drives</strong>, your home folder, a folder from the picker, a folder dropped onto the window, or <code>suika &lt;folder&gt;</code> from the command line.</li>
+<li><strong>All drives</strong> puts every local disk in one map, a group per drive. Network shares, card readers and optical drives are left out; with a single local disk it scans just that disk.</li>
+<li>Parallel scan with live progress (size, files, folders, elapsed time and the folder being read) and <code>Esc</code> to cancel.</li>
+<li>Symbolic links and junctions are never followed. Folders that cannot be read, or that are nested more than 256 levels deep, are skipped and counted in the bottom bar.</li>
+<li>Drives are listed from the letters Windows has assigned, without touching each drive, so a disconnected network drive cannot stall the start screen.</li>
+</ul>
+<h4 id="the-map">The map</h4>
+<ul>
+<li>A treemap drawn like a stock market heatmap: boxes sized by bytes, coloured in seven steps from red (large) to green (small), with a legend.</li>
+<li>Two levels at once: each sub-folder is a group with a header bar and its contents tiled inside. Items too small to draw are merged into one "small items" box.</li>
+<li><strong>Colour: Absolute | Relative</strong> colours by size, or by share of the folder on screen so a small folder still shows contrast.</li>
+<li>A tooltip with the path, size, share of the parent and of the scan, file count, and a hint for rebuildable folders such as <code>node_modules</code>, <code>target</code> and <code>.next</code>.</li>
+</ul>
+<h4 id="navigation">Navigation</h4>
+<ul>
+<li>Click to select; double-click or <code>Enter</code> to open; right-click, <code>Backspace</code> or the mouse back button to go up; the breadcrumb to jump to any level.</li>
+<li><code>F5</code> rescans. Hover hints on buttons name their keys.</li>
+</ul>
+<h4 id="acting-on-an-item">Acting on an item</h4>
+<ul>
+<li><strong>Show in Explorer</strong>, <strong>Copy path</strong> (<code>Ctrl+C</code>) and <strong>Move to Recycle Bin</strong> (<code>Delete</code>) for the selected item.</li>
+<li>Moving to the Recycle Bin always asks first, showing the path, size, file count and any rebuildable hint, and the map updates without a rescan.</li>
+<li>Only items inside the folder on screen can be moved: never the scanned folder itself, and never a whole drive.</li>
+<li>Just before moving, suika checks the item is still what the scan saw, and it refuses names it could not read exactly. If Windows cannot recycle an item, nothing is deleted and suika says why.
+  Nothing is ever deleted permanently.</li>
+</ul>
+<h4 id="windows">Windows</h4>
+<ul>
+<li>An icon for the window, the taskbar and <code>suika.exe</code>, with version details for Task Manager and Explorer.</li>
+<li>A per-user installer, built with <code>installer\build.ps1</code>: no administrator rights, a Start menu entry, an optional desktop shortcut, and uninstall from <strong>Settings › Apps</strong>.</li>
+<li>A release build opens no console window.</li>
+</ul>
+<h4 id="development">Development</h4>
+<ul>
+<li><code>cargo test snapshots -- --ignored</code> renders every screen to PNG for review.</li>
+</ul></div></details><div class="files"><div class="skel"></div></div></article></section></main>
+<footer class="foot">
+  <div class="heat" aria-hidden="true"><i style="background:#f63538"></i><i style="background:#bf4045"></i><i style="background:#8b444e"></i><i style="background:#424655"></i><i style="background:#35764e"></i><i style="background:#2e9e50"></i><i style="background:#30cc5a"></i></div>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html" aria-label="SUIKA"><img src="favicon.svg" alt="" width="32" height="32"><span>SUIKA</span></a>
+      <p data-i18n="f_tag">Find what eats your disk. Then end it for good.</p>
+      <p class="fine" data-i18n="foot">Suika is Japanese for watermelon: green outside, red inside.</p>
+    </div>
+    <nav aria-label="Product" class="foot-col">
+      <h3 data-i18n="f_product">Product</h3>
+      <a href="index.html#what" data-i18n="nav_what">What it does</a>
+      <a href="index.html#safe" data-i18n="nav_safe">Safety</a>
+      <a href="index.html#download" data-i18n="nav_download">Download</a>
+      <a href="releases.html" data-i18n="f_releases">Releases</a>
+      <a href="changelog.html" data-i18n="f_changelog">Changelog</a>
+    </nav>
+    <nav aria-label="Docs" class="foot-col">
+      <h3 data-i18n="f_docs">Docs</h3>
+      <a href="overview.html#install" data-i18n="f_install">Install</a>
+      <a href="overview.html#use" data-i18n="f_use">Use</a>
+      <a href="overview.html#building" data-i18n="build_link">Building</a>
+      <a href="license.html" data-i18n="f_license">Licence</a>
+    </nav>
+    <nav aria-label="Project" class="foot-col">
+      <h3 data-i18n="f_project">Project</h3>
+      <a href="https://gitlab.com/kochan4php/suika" rel="noopener">GitLab</a>
+      <a href="https://gitlab.com/kochan4php/suika/-/issues" rel="noopener" data-i18n="f_issues">Issues</a>
+      <a href="https://gitlab.com/kochan4php/suika/-/releases" rel="noopener">GitLab releases</a>
+    </nav>
+  </div>
+  <div class="wrap foot-base"><span data-i18n="f_copy">© 2026 suika contributors · MIT licence</span><a href="license.html" data-i18n="f_license">Licence</a></div>
 </footer>
 <script src="site.js"></script>
 </body>

@@ -1,61 +1,103 @@
-<!--HEAD title="SUIKA: find what's eating your disk, then end it" -->
-<main id="top">
-<div class="wrap hero">
-  <h1><span data-t="h1a">Find what eats your disk.</span><br><em data-t="h1b">Then end it for good.</em></h1>
-  <p class="lede" data-t="lede">SUIKA draws every file and folder as a box sized by what it takes up: big ones red, small ones green. Spot the weight at a glance, then send it to the Recycle Bin.</p>
-  <div class="cta">
-    <a class="btn main" id="cta" href="#download"><span data-t="cta">Download for Windows</span> · <span class="ver">v0.7.1</span></a>
-    <a class="btn" href="#what" data-t="cta2">See how it works</a>
-  </div>
-  <p class="fine" data-t="fine">Free and open source · Windows 10 and 11 · no administrator rights · nothing leaves your PC</p>
-  <div class="shot rv">
-    <div class="frame"><div class="bar"><i></i><i></i><i></i></div><img class="dk" src="img/map-dark.webp" width="2560" height="1600" alt="SUIKA showing a folder as a heatmap of coloured boxes"><img class="lt" src="img/map-light.webp" width="2560" height="1600" alt="SUIKA showing a folder as a heatmap of coloured boxes"></div>
-    <div class="legend" aria-label="Colour steps">
-      <span style="background:#f63538;color:#1b1d23">≥ 5 GB</span><span style="background:#bf4045">≥ 1 GB</span><span style="background:#8b444e">≥ 250 MB</span><span style="background:#424655">≥ 50 MB</span><span style="background:#35764e">≥ 10 MB</span><span style="background:#2e9e50;color:#08210f">≥ 1 MB</span><span style="background:#30cc5a;color:#08210f">&lt; 1 MB</span>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-copy">
+      <h1><span data-i18n="h1a">Find what eats your disk.</span><span><em data-i18n="h1b">Then end it for good.</em></span></h1>
+      <p class="lede" data-i18n="lede">SUIKA draws every file and folder as a box sized by what it takes up: big ones red, small ones green. Spot the weight at a glance, then send it to the Recycle Bin.</p>
+      <div class="cta">
+        <a class="btn primary" href="#download"><span data-i18n="cta_default">Download for Windows</span>&nbsp;·&nbsp;<span class="ver">v0.7.1</span></a>
+        <a class="btn" href="#what" data-i18n="cta_all">See how it works</a>
+      </div>
+      <p class="fine" data-i18n="cta_note">Free and open source · Windows 10 and 11 · no administrator rights · nothing leaves your PC</p>
     </div>
-  </div>
-</div>
+    <figure class="stage">
+      <div class="mac">
+        <div class="mac-bar" aria-hidden="true">
+          <span class="lights"><i class="r"></i><i class="y"></i><i class="g"></i></span>
+          <span class="mac-title">SUIKA</span>
+        </div>
+        <div class="shots">
+          <img class="shot-light" src="img/app-light-1240.webp" srcset="img/app-light-1240.webp 1240w, img/app-light-2000.webp 2000w, img/app-light-2560.webp 2560w" sizes="(min-width: 1500px) 1462px, calc(100vw - 50px)" width="1462" height="914" alt="SUIKA showing a folder as coloured boxes: the biggest node_modules and .next folders in red, small files in green." fetchpriority="high">
+          <img class="shot-dark" src="img/app-dark-1240.webp" srcset="img/app-dark-1240.webp 1240w, img/app-dark-2000.webp 2000w, img/app-dark-2560.webp 2560w" sizes="(min-width: 1500px) 1462px, calc(100vw - 50px)" width="1462" height="914" alt="" aria-hidden="true" loading="lazy">
+        </div>
+      </div>
+      <figcaption data-i18n="shot_caption">The app: native Rust, no webview.</figcaption>
+    </figure>
+  </section>
 
-<section id="what"><div class="wrap">
-  <h2 data-t="w_h">Your disk, as one picture.</h2>
-  <p class="sub" data-t="w_sub">No lists to dig through. The biggest things on your disk are the biggest boxes on screen, so you see where the space went in a glance.</p>
-  <div class="bento">
-    <div class="tile t-a rv"><h3 data-t="b1h">Clean up in a few clicks</h3><p data-t="b1p">Ready-made lists find the largest files, the old and big, empty folders, copies, caches and folders that rebuild themselves. Tick what goes, or Select all.</p><img class="dk" src="img/cleanup-dark.webp" loading="lazy" width="2560" height="1600" alt="The Largest files list beside the map"><img class="lt" src="img/cleanup-light.webp" loading="lazy" width="2560" height="1600" alt="The Largest files list beside the map"></div>
-    <div class="tile t-b rv"><span class="num">4.7 M</span><h3 style="margin-top:12px" data-t="b2h">items in about 180 MB</h3><p data-t="b2p">A whole machine's drives, kept in a file Windows pages in as needed, so SUIKA stays light on memory.</p></div>
-    <div class="tile t-c rv"><span class="num">&lt; 1 s</span><h3 style="margin-top:12px" data-t="b3h">Opens where you left off</h3><p data-t="b3p">The last map of a folder opens at once. As administrator, a drive is read from its file table in seconds and kept up to date from the change journal.</p></div>
-    <div class="tile t-d rv"><h3 data-t="b4h">Colour it your way</h3><p data-t="b4p">By size, share of the folder, kind of file, change since the last scan, or age. Orange and blue colours are there for colour-blind eyes.</p><img class="dk" src="img/type-dark.webp" loading="lazy" width="2560" height="1600" alt="The map coloured by kind of file"><img class="lt" src="img/type-light.webp" loading="lazy" width="2560" height="1600" alt="The map coloured by kind of file"><div class="chips"><span>Size</span><span>Share</span><span>Type</span><span>Change</span><span>Age</span></div></div>
-    <div class="tile t-a rv"><h3 data-t="b5h">Native Rust, no webview</h3><p data-t="b5p">Built with Rust and iced, drawn on the graphics card, in English and Indonesian, dark and light. Five dependencies, and an installer under 5 MB.</p><div class="chips"><span>Rust</span><span>iced</span><span>MIT licence</span><span>EN · ID</span><span>Dark · Light</span></div></div>
-    <div class="tile t-b rv"><h3 data-t="b6h">Find, compare, export</h3><p data-t="b6p">Search by name, ending or size, see what grew since the last scan, find duplicates, and save any list as a spreadsheet or the map as a web page.</p></div>
-  </div>
-</div></section>
+  <section class="band" id="what">
+    <div class="wrap">
+      <h2 data-i18n="what_h">One picture of your whole disk.</h2>
+      <ol class="rows">
+        <li>
+          <span class="num" aria-hidden="true">01</span>
+          <div>
+            <h3 data-i18n="r1_h">Clean up in a few clicks</h3>
+            <p data-i18n="r1_p">Ready-made lists find the largest files, the old and big, empty folders, copies, caches and folders that rebuild themselves. Tick what goes, or Select all, and everything waits for your yes.</p>
+          </div>
+          <ul class="tags" aria-label="Lists">
+            <li>Largest</li><li>Old</li><li>Empty</li><li>Copies</li><li>Caches</li><li>Rebuildable</li><li>Find</li><li>Export</li>
+          </ul>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">02</span>
+          <div>
+            <h3 data-i18n="r2_h">Light on memory, quick to open</h3>
+            <p data-i18n="r2_p">A whole machine's drives, 4.7 million items, take about 180 MB, kept in a file Windows pages in as needed. The last map of a folder opens at once; as administrator a drive is read from its file table in seconds and kept up to date from the change journal.</p>
+          </div>
+          <ul class="tags" aria-label="Speed">
+            <li>180 MB</li><li>File table</li><li>Change journal</li>
+          </ul>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">03</span>
+          <div>
+            <h3 data-i18n="r3_h">Colour it your way</h3>
+            <p data-i18n="r3_p">By size, share of the folder, kind of file, change since the last scan, or age. Orange and blue stand in for red and green when you need them.</p>
+          </div>
+          <ul class="tags" aria-label="Colours">
+            <li>Size</li><li>Share</li><li>Type</li><li>Change</li><li>Age</li>
+          </ul>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">04</span>
+          <div>
+            <h3 data-i18n="r4_h">An app, not a website</h3>
+            <p data-i18n="r4_p">Rust and iced, drawn on the graphics card: no webview, five dependencies, an installer under 5 MB. English and Indonesian, dark and light.</p>
+          </div>
+          <ul class="tags" aria-label="Interface">
+            <li>Rust</li><li>iced</li><li>EN · ID</li><li>Dark · Light</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-<section id="safety"><div class="wrap split">
-  <div>
-    <h2 data-t="s_h">It asks before it removes anything.</h2>
-    <p class="sub" data-t="s_sub">A disk tool that deletes should be the most careful program on your PC.</p>
-    <ul class="checks">
-      <li class="rv"><span class="ic">✓</span><div><h3 data-t="s1h">Recycle Bin first</h3><p data-t="s1p">Delete moves to the Recycle Bin after a dialog that lists every item, and Ctrl+Z puts it back.</p></div></li>
-      <li class="rv"><span class="ic red">!</span><div><h3 data-t="s2h">Deleting for good is red</h3><p data-t="s2p">Only Shift+Delete skips the bin, behind a red dialog that says it cannot be undone.</p></div></li>
-      <li class="rv"><span class="ic">✓</span><div><h3 data-t="s3h">Checked against the disk</h3><p data-t="s3p">Each item is checked just before it goes. If it changed since the scan, it is left alone.</p></div></li>
-      <li class="rv"><span class="ic">✓</span><div><h3 data-t="s4h">Never touches Windows</h3><p data-t="s4p">The folder on screen, whole drives and what Windows keeps for itself cannot be removed. Links and junctions are never followed.</p></div></li>
-      <li class="rv"><span class="ic">✓</span><div><h3 data-t="s5h">No telemetry</h3><p data-t="s5p">The only network use is one update check a day, which you can switch off. Nothing about you or your files is sent.</p></div></li>
-      <li class="rv"><span class="ic">✓</span><div><h3 data-t="s6h">Stays in its own folder</h3><p data-t="s6p">It writes only to its own data folder, and to the files you name when you export.</p></div></li>
-    </ul>
-  </div>
-  <div class="shotcol rv">
-    <div class="frame" style="transform:none"><img class="dk" src="img/delete-dark.webp" loading="lazy" width="2560" height="1600" alt="The red Delete for good dialog"><img class="lt" src="img/delete-light.webp" loading="lazy" width="2560" height="1600" alt="The red Delete for good dialog"></div>
-    <p class="cap" data-t="s_cap">The delete-for-good dialog: red, and clear that there is no way back.</p>
-  </div>
-</div></section>
+  <section class="wrap safe" id="safe">
+    <h2 data-i18n="safe_h">It asks before it removes anything.</h2>
+    <dl>
+      <div><dt data-i18n="s1_h">Recycle Bin first</dt><dd data-i18n="s1_p">Delete moves to the Recycle Bin after a dialog that lists every item, and Ctrl+Z puts it back.</dd></div>
+      <div><dt class="red" data-i18n="s2_h">Deleting for good is red</dt><dd data-i18n="s2_p">Only Shift+Delete skips the bin, behind a red dialog that says it cannot be undone.</dd></div>
+      <div><dt data-i18n="s3_h">Checked against the disk</dt><dd data-i18n="s3_p">Each item is checked just before it goes. If it changed since the scan, it is left alone.</dd></div>
+      <div><dt data-i18n="s4_h">Never touches Windows</dt><dd data-i18n="s4_p">The folder on screen, whole drives and what Windows keeps for itself cannot be removed. Links and junctions are never followed.</dd></div>
+      <div><dt data-i18n="s5_h">No telemetry</dt><dd data-i18n="s5_p">The only network use is one update check a day, which you can switch off. Nothing about you or your files is sent.</dd></div>
+      <div><dt data-i18n="s6_h">Stays in its own folder</dt><dd data-i18n="s6_p">It writes only to its own data folder, and to the files you name when you export.</dd></div>
+    </dl>
+  </section>
 
-<section id="download"><div class="wrap">
-  <h2><span data-t="d_h">Get SUIKA</span> <span class="ver" style="color:var(--muted)">v0.7.1</span></h2>
-  <p class="sub" data-t="d_sub">Every file is built from the tagged release and listed below with its SHA-256.</p>
-  <div class="dl">
-    <div class="row rec rv"><div><h3>Windows installer <span class="badge" data-t="rec">RECOMMENDED</span></h3><p data-t="d1p">Installs for you alone, no administrator rights. Adds Start and “Open in suika” to Explorer's menu.</p><p><code class="n1">suika-0.7.1-setup.exe</code></p><p class="hash h1">SHA-256 18283c742e4f077c8fa56d064eadf8e8046bb47aa58e40808c0073601c2dda44</p></div><a class="btn main a1" href="https://gitlab.com/-/project/85922726/uploads/d2845be89c112a007d9e55bca9ec965b/suika-0.7.1-setup.exe"><span data-t="dl">Download</span></a></div>
-    <div class="row rv"><div><h3 data-t="d2h">Portable (zip)</h3><p data-t="d2p">suika.exe, the licence and the README. Nothing is installed.</p><p><code class="n2">suika-0.7.1-portable.zip</code></p><p class="hash h2">SHA-256 0f36dc5c4d77a1ad458d058a41d12913f8135d843aba29d9f7a88ae64214d1f3</p></div><a class="btn a2" href="https://gitlab.com/-/project/85922726/uploads/cc7be5d48d133b55033bac24a96cb4a2/suika-0.7.1-portable.zip"><span data-t="dl">Download</span></a></div>
-  </div>
-  <pre>Get-FileHash .\suika-0.7.1-setup.exe -Algorithm SHA256</pre>
-  <p class="note"><span data-t="d_note">Windows 10 (1607 or later) and 11, 64-bit. The builds are not code-signed yet, so Windows SmartScreen may ask you to confirm. Windows on Arm and other systems: build it from source.</span> <a href="releases.html" data-t="d_all">All versions and release notes</a></p>
-</div></section>
+  <section class="band dl" id="download">
+    <div class="wrap">
+      <h2 data-i18n="dl_h">Download SUIKA</h2>
+      <p class="lede" id="dl-version">Latest release: v0.7.1</p>
+      <div id="dl-list" class="files" aria-live="polite" aria-busy="true">
+        <div class="file rec"><div><b>Windows installer (setup.exe)</b><small>Installs for you alone, no administrator rights. · Recommended</small></div><div class="hash">suika-0.7.1-setup.exe<br>SHA-256 18283c742e4f077c8fa56d064eadf8e8046bb47aa58e40808c0073601c2dda44</div><a class="btn primary" href="https://gitlab.com/-/project/85922726/uploads/d2845be89c112a007d9e55bca9ec965b/suika-0.7.1-setup.exe">Download</a></div>
+        <div class="file"><div><b>Portable (zip)</b><small>suika.exe, the licence and the README. Nothing is installed.</small></div><div class="hash">suika-0.7.1-portable.zip<br>SHA-256 0f36dc5c4d77a1ad458d058a41d12913f8135d843aba29d9f7a88ae64214d1f3</div><a class="btn" href="https://gitlab.com/-/project/85922726/uploads/cc7be5d48d133b55033bac24a96cb4a2/suika-0.7.1-portable.zip">Download</a></div>
+      </div>
+      <p class="all"><a href="releases.html" data-i18n="dl_all">All versions and release notes</a></p>
+      <div class="verify">
+        <h3 data-i18n="verify_h">Check a file</h3>
+        <pre><code id="verify-cmd">Get-FileHash .\suika-0.7.1-setup.exe -Algorithm SHA256</code></pre>
+        <p class="fine"><span data-i18n="verify_p">In PowerShell, Get-FileHash prints the value listed above. The builds are not code-signed yet, so Windows SmartScreen may ask you to confirm. Windows on Arm and other systems: build it from source:</span> <a href="overview.html#building" data-i18n="build_link">Building</a>.</p>
+      </div>
+    </div>
+  </section>
 </main>
