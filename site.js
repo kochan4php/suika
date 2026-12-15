@@ -5,6 +5,7 @@
   var API = "https://gitlab.com/api/v4/projects/85922726/releases?per_page=100";
   // SHA-256 of the files built here; a version not listed shows none.
   var SUMS = {
+    "0.7.2": { "setup.exe": "40d2669a33c56c0e0d87f08ec2918eacef4578205f7130e93036971126ba2019", "portable.zip": "d3c816413cc9aa645de57e1d9277a8b443bd7ae038a104584962932cf551ab03" },
     "0.7.1": { "setup.exe": "18283c742e4f077c8fa56d064eadf8e8046bb47aa58e40808c0073601c2dda44", "portable.zip": "0f36dc5c4d77a1ad458d058a41d12913f8135d843aba29d9f7a88ae64214d1f3" },
     "0.7.0": { "setup.exe": "e83103d6fe25837354720550ac307ebe338b45c135a9304124fbfbf75b02bad4", "portable.zip": "84815167bad4c4c32da9049f18f4e0f0cda678d3c7032a88bb40542e66b2a4f2" },
     "0.6.1": { "setup.exe": "4ddc885ad1c167a6d257fe5d52334b802c5369e7c9142c1d1988fae21ce0dae4" }

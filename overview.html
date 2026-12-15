@@ -252,7 +252,7 @@ for that purpose.</p>
 <h3 id="removing">Removing</h3>
 <ul>
 <li><code>Delete</code> moves items to the Recycle Bin after a dialog that lists every one, and <code>Ctrl+Z</code> puts them back. The folder on screen, the folders above it and whole drives cannot be removed.</li>
-<li><code>Shift+Delete</code> deletes for good, after a red dialog that says it cannot be undone. Links and junctions inside a folder are removed, never followed.</li>
+<li><code>Shift+Delete</code> deletes for good, after a red dialog that says it cannot be undone. Links and junctions inside a folder are removed, never followed. When Windows refuses for lack of rights (access denied), the bottom bar offers <strong>Restart as administrator</strong>: after the prompt suika opens again on the same folder, from its last map, and the delete can be tried again. Administrator rights do not open what Windows keeps for itself or a file another program holds.</li>
 <li><strong>Move to another folder…</strong> moves an item into a folder you pick, after a dialog. On the same drive it is renamed there. On another drive it is copied, the copy is checked file by file against the original, and only then does the original go to the Recycle Bin, where <code>Ctrl+Z</code> finds it. Nothing in the folder is overwritten, and a folder holding links, junctions or files kept only online is refused.</li>
 <li><strong>Compress (NTFS)</strong> compresses an item with Windows' own <code>compact.exe</code>, after a dialog; programs read the files as before, and the bottom bar says what it saved.</li>
 <li>Each item is checked against the scan first; one that changed since is left alone.</li>

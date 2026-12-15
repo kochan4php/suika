@@ -32,8 +32,13 @@
   </div>
 </header>
 <main id="main"><section class="wrap doc-wrap"><p class="crumb"><a href="index.html" data-i18n="crumb">Back to the home page</a></p><div class="doc-nav" role="navigation" aria-label="Docs"><a href="overview.html" data-i18n="dc_readme">Overview</a><a href="changelog.html" data-i18n="dc_changelog" class="on" aria-current="page">Changelog</a><a href="license.html" data-i18n="dc_license">Licence</a></div><article class="md"><h1>Changelog</h1><p>All notable changes to this project are documented here. The format follows <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a> and the project uses <a href="https://semver.org/">Semantic Versioning</a>.</p>
-<h2 id="071-2026-12-15">[0.7.1] - 2026-12-15</h2>
+<h2 id="072-2026-12-16">[0.7.2] - 2026-12-16</h2>
 <h3 id="added">Added</h3>
+<ul>
+<li>When Windows refuses to move an item to the Recycle Bin or to delete it for lack of rights ("Access is denied"), the bottom bar offers <strong>Restart as administrator</strong>. After Windows' prompt suika opens again on the same folder, from its last map, and the delete can be tried again. Nothing is deleted by the elevated copy on its own: it is the same suika, with the same dialogs and checks.</li>
+</ul>
+<h2 id="071-2026-12-15">[0.7.1] - 2026-12-15</h2>
+<h3 id="added_1">Added</h3>
 <ul>
 <li><strong>Select all</strong> at the top of each list in Clean up ticks every item that may go in one click, and unticks them again; a copy that would be the last of its file stays unticked.</li>
 </ul>
@@ -47,7 +52,7 @@
 <li>A drive card no longer cuts off its name or a badge in a longer language, such as Indonesian's "Semua drive": the share used sits after the bar, and a badge that does not fit is left out whole rather than cut mid-word.</li>
 </ul>
 <h2 id="070-2026-12-13">[0.7.0] - 2026-12-13</h2>
-<h3 id="added_1">Added</h3>
+<h3 id="added_2">Added</h3>
 <ul>
 <li><strong>Settings</strong> and <strong>Home</strong> at the top of the map: the look, tiles, labels and language open in a card over the map, and Home goes back to the start screen.</li>
 <li>A <strong>What's new</strong> page on the start screen with the changes of the latest versions: each version under its own mark, the one you run marked as such, each kind of change in its colour with how many there are, and what the changelog sets in bold in bold.</li>
@@ -100,7 +105,7 @@
 <li>The icon is the watermelon slice on its own, without the dark square behind it, and a little larger.</li>
 </ul>
 <h2 id="060-2026-12-12">[0.6.0] - 2026-12-12</h2>
-<h3 id="added_2">Added</h3>
+<h3 id="added_3">Added</h3>
 <ul>
 <li>A folder scanned before opens at once from its last map while a fresh scan runs behind it; <code>F5</code> at the top and <code>Shift+F5</code> also rescan behind the map, which stays usable.</li>
 <li>Maps stay open when you open another: tabs above the map, <strong>Open maps</strong> on the start screen, <code>Ctrl+Tab</code> to go round them and <code>Ctrl+W</code> to close one. Each map opens on the folder and colours it was left with.</li>
@@ -144,7 +149,7 @@
 </ul>
 <h2 id="050-2026-12-12">[0.5.0] - 2026-12-12</h2>
 <p>Four more lists to clean up with, a table view, a light look and colours for red-green colour blindness, searches to keep, folders to pin or leave out, and a rescan of only what changed. Reports can be made and compared from the command line.</p>
-<h3 id="added_3">Added</h3>
+<h3 id="added_4">Added</h3>
 <ul>
 <li><strong>Clean up</strong> has four more lists: <strong>Grew</strong> (what grew most since the last scan), <strong>Old</strong> (files of 100 MB or more unchanged for a year), <strong>Empty</strong> (empty folders and zero-byte files) and <strong>Endings</strong> (space by file ending).</li>
 <li><code>Ctrl+L</code> or <strong>List</strong> shows the folder on screen as a table, sorted by name, size, files or date either way.</li>
@@ -177,7 +182,7 @@
 </ul>
 <h2 id="040-2026-12-12">[0.4.0] - 2026-12-12</h2>
 <p><strong>Clean up</strong> lists caches, the largest files and duplicates beside rebuildable folders; right-click opens a menu, a dragged rectangle picks several items, the map zooms in and out, and suika remembers the window and its switches. The folder on screen can be exported as CSV or a web page.</p>
-<h3 id="added_4">Added</h3>
+<h3 id="added_5">Added</h3>
 <ul>
 <li><strong>Clean up</strong> in the top bar opens four lists: rebuildable folders, caches, the 100 largest files in the scan, and duplicates.</li>
 <li><strong>Caches</strong> lists what browsers and developer tools keep in your profile (Chrome and Edge caches, pip, Yarn, pnpm, Cargo, NuGet, crash dumps, <code>Temp</code>), each with the official way to clear it.</li>
@@ -208,7 +213,7 @@
 <h2 id="030-2026-12-12">[0.3.0] - 2026-12-12</h2>
 <p>The start screen offers the usual folders by name, shows what each recent folder weighed at its last scan, picks the map's colours before a scan and lists the keys that work the map; every drive card
 is the same size.</p>
-<h3 id="added_5">Added</h3>
+<h3 id="added_6">Added</h3>
 <ul>
 <li>The start screen offers <strong>Downloads</strong>, <strong>Desktop</strong>, <strong>Documents</strong> and <strong>AppData</strong> beside the home folder, wherever Windows keeps them, OneDrive included.</li>
 <li><strong>Recent</strong> on the start screen lists each folder with its path, its size at the last full scan and how long ago that was.</li>
@@ -221,7 +226,7 @@ is the same size.</p>
 <h2 id="020-2026-12-11">[0.2.0] - 2026-12-11</h2>
 <p>suika reads a whole NTFS drive from its file table, colours the map by type, change since the last scan and age, removes several items at once or for good, opens from Explorer's menu, and keeps itself
 up to date.</p>
-<h3 id="added_6">Added</h3>
+<h3 id="added_7">Added</h3>
 <h4 id="scanning">Scanning</h4>
 <ul>
 <li>Run as administrator, suika reads a whole NTFS drive straight from its master file table, in seconds rather than minutes, and counts folders a walk cannot open. <strong>Restart as administrator</strong> on the
@@ -292,7 +297,7 @@ up to date.</p>
 </ul>
 <h2 id="010-2026-12-11">[0.1.0] - 2026-12-11</h2>
 <p>The first release of suika as a desktop disk treemap, written in Rust with iced. It shares only its name with the earlier suika MCP server (Node.js, 0.2.0), whose code is no longer in this repository.</p>
-<h3 id="added_7">Added</h3>
+<h3 id="added_8">Added</h3>
 <h4 id="scanning_1">Scanning</h4>
 <ul>
 <li>Scan a drive, <strong>All drives</strong>, your home folder, a folder from the picker, a folder dropped onto the window, or <code>suika &lt;folder&gt;</code> from the command line.</li>

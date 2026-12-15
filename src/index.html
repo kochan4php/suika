@@ -4,7 +4,7 @@
       <h1><span data-i18n="h1a">Find what eats your disk.</span><span><em data-i18n="h1b">Then end it for good.</em></span></h1>
       <p class="lede" data-i18n="lede">SUIKA draws every file and folder as a box sized by what it takes up: big ones red, small ones green. Spot the weight at a glance, then send it to the Recycle Bin.</p>
       <div class="cta">
-        <a class="btn primary" href="#download"><span data-i18n="cta_default">Download for Windows</span>&nbsp;·&nbsp;<span class="ver">v0.7.1</span></a>
+        <a class="btn primary" href="#download"><span data-i18n="cta_default">Download for Windows</span>&nbsp;·&nbsp;<span class="ver">v0.7.2</span></a>
         <a class="btn" href="#what" data-i18n="cta_all">See how it works</a>
       </div>
       <p class="fine" data-i18n="cta_note">Free and open source · Windows 10 and 11 · no administrator rights · nothing leaves your PC</p>
@@ -87,15 +87,15 @@
   <section class="band dl" id="download">
     <div class="wrap">
       <h2 data-i18n="dl_h">Download SUIKA</h2>
-      <p class="lede" id="dl-version">Latest release: v0.7.1</p>
+      <p class="lede" id="dl-version">Latest release: v0.7.2</p>
       <div id="dl-list" class="files" aria-live="polite" aria-busy="true">
-        <div class="file rec"><div><b>Windows installer (setup.exe)</b><small>Installs for you alone, no administrator rights. · Recommended</small></div><div class="hash">suika-0.7.1-setup.exe<br>SHA-256 18283c742e4f077c8fa56d064eadf8e8046bb47aa58e40808c0073601c2dda44</div><a class="btn primary" href="https://gitlab.com/-/project/85922726/uploads/d2845be89c112a007d9e55bca9ec965b/suika-0.7.1-setup.exe">Download</a></div>
-        <div class="file"><div><b>Portable (zip)</b><small>suika.exe, the licence and the README. Nothing is installed.</small></div><div class="hash">suika-0.7.1-portable.zip<br>SHA-256 0f36dc5c4d77a1ad458d058a41d12913f8135d843aba29d9f7a88ae64214d1f3</div><a class="btn" href="https://gitlab.com/-/project/85922726/uploads/cc7be5d48d133b55033bac24a96cb4a2/suika-0.7.1-portable.zip">Download</a></div>
+        <div class="file rec"><div><b>Windows installer (setup.exe)</b><small>Installs for you alone, no administrator rights. · Recommended</small></div><div class="hash">suika-0.7.2-setup.exe<br>SHA-256 40d2669a33c56c0e0d87f08ec2918eacef4578205f7130e93036971126ba2019</div><a class="btn primary" href="https://gitlab.com/-/project/85922726/uploads/ebf2ea33c649fe7ed2450a18ae6797d1/suika-0.7.2-setup.exe">Download</a></div>
+        <div class="file"><div><b>Portable (zip)</b><small>suika.exe, the licence and the README. Nothing is installed.</small></div><div class="hash">suika-0.7.2-portable.zip<br>SHA-256 d3c816413cc9aa645de57e1d9277a8b443bd7ae038a104584962932cf551ab03</div><a class="btn" href="https://gitlab.com/-/project/85922726/uploads/e41a9f7d78c2da1884aee24ae46fe3b6/suika-0.7.2-portable.zip">Download</a></div>
       </div>
       <p class="all"><a href="releases.html" data-i18n="dl_all">All versions and release notes</a></p>
       <div class="verify">
         <h3 data-i18n="verify_h">Check a file</h3>
-        <pre><code id="verify-cmd">Get-FileHash .\suika-0.7.1-setup.exe -Algorithm SHA256</code></pre>
+        <pre><code id="verify-cmd">Get-FileHash .\suika-0.7.2-setup.exe -Algorithm SHA256</code></pre>
         <p class="fine"><span data-i18n="verify_p">In PowerShell, Get-FileHash prints the value listed above. The builds are not code-signed yet, so Windows SmartScreen may ask you to confirm. Windows on Arm and other systems: build it from source:</span> <a href="overview.html#building" data-i18n="build_link">Building</a>.</p>
       </div>
     </div>
